@@ -1,3 +1,4 @@
+import { trackUse } from '@/lib/track';
 import { NextRequest, NextResponse } from 'next/server';
 import { sql } from '@/lib/db';
 import { validateRecord, type CorrectionRecord } from '@/lib/spec';
@@ -94,6 +95,7 @@ export async function POST(req: NextRequest) {
     pingIndexNow([`${SITE_URL}/registry`, `${SITE_URL}/api/registry.json`, `${SITE_URL}/feed.xml`]);
   }
 
+  trackUse('registry_submit', req, { site: 'corrections', verified });
   return NextResponse.json({ ok: true, verified, domain, record_id: record.id });
 }
 

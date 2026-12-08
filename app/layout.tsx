@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Newsreader, Inter, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { SITE_URL } from '@/lib/site';
+import { Analytics } from '@vercel/analytics/next';
 
 const serif = Newsreader({ subsets: ['latin'], variable: '--font-serif', style: ['normal', 'italic'] });
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans' });
@@ -129,6 +130,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );

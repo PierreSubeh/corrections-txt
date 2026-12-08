@@ -67,7 +67,14 @@ export default function About() {
         <p>
           CORRECTIONS/1.0 is a draft for public implementation. Changes are proposed and discussed in the open.
           Backwards incompatible changes require a major version. The registry's data is dedicated to the public
-          domain under CC0. An Internet-Draft registering the well-known URI is in preparation.
+          domain under CC0. The well-known URI is not yet registered with IANA.
+        </p>
+
+        <h2>Privacy</h2>
+        <p>
+          This site counts page views and tool uses with Vercel Web Analytics, which sets no cookies and does not
+          store IP addresses. The checker records only that a check ran and whether a file was found, never the
+          domain you checked. The source code is public, so you can confirm this yourself.
         </p>
 
         <h2>Contact</h2>

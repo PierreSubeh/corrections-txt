@@ -1,3 +1,4 @@
+import { trackUse } from '@/lib/track';
 import { NextRequest, NextResponse } from 'next/server';
 import { validateFile } from '@/lib/spec';
 import { fetchCorrectionsFile } from '@/lib/fetch-corrections';
@@ -25,6 +26,7 @@ export async function GET(req: NextRequest) {
   // safeFetch refuses private, loopback, link local and metadata targets,
   // on the first request and on every redirect.
   const { found, refused } = await fetchCorrectionsFile(domain, USER_AGENT);
+  trackUse('tool_use', req, { tool: 'corrections_check', result: found ? 'found' : refused ? 'refused' : 'none' });
   if (found) {
     const file = found.file as { records?: unknown };
     const issues = validateFile(found.file);
