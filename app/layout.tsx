@@ -11,15 +11,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: './' },
   title: {
-    default: 'corrections.txt · The Public Corrections Protocol',
+    default: 'corrections.txt · When AI Gets Your Business Wrong',
     template: '%s · corrections.txt',
   },
   description:
-    'The open standard that gives every organization a formal, machine readable corrections desk for the AI mediated web. Publish the false claim, the correction, and the evidence, where engines and agents can read it.',
+    'Free, independent guides and tools for business owners when Google AI Overviews, Gemini, ChatGPT, Copilot or Maps get their business wrong, plus CORRECTIONS/1.0, the open standard for publishing a correction.',
   openGraph: {
-    title: 'corrections.txt · The Public Corrections Protocol',
+    title: 'corrections.txt · When AI Gets Your Business Wrong',
     description:
-      'Newspapers have run corrections desks for two centuries. The AI answering questions about your organization has none. CORRECTIONS/1.0 fixes that.',
+      'What actually works when an AI answer is wrong about your business: fix the source, report with evidence, check again. Free guides and tools.',
     url: SITE_URL,
     siteName: 'corrections.txt',
     type: 'website',
@@ -34,7 +34,7 @@ const jsonLd = {
       '@type': 'WebSite',
       name: 'corrections.txt',
       url: SITE_URL,
-      description: 'The Public Corrections Protocol: an open standard giving every organization a machine readable corrections desk for false claims made about it by AI systems.',
+      description: 'Free guides and tools for businesses when AI answers get their facts wrong, and the Public Corrections Protocol: an open standard for publishing a machine readable correction.',
       publisher: { '@id': 'https://firstpartytruth.vercel.app/#org' },
     },
     {
@@ -72,6 +72,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div className="double-rule" aria-hidden="true" />
             <nav className="masthead-nav">
+              <a href="/fix">Fix it</a>
+              <a href="/report">Report guides</a>
+              <a href="/tools">Tools</a>
               <a href="/spec">Spec</a>
               <a href="/validator">Validator</a>
               <a href="/wizard">Wizard</a>
@@ -88,9 +91,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <h4>corrections.txt</h4>
                 <p className="about-blurb">
-                  The Public Corrections Protocol. An open standard that gives every organization a standing,
-                  machine readable corrections desk for the AI mediated web. Free forever. No permission required.
+                  Free, independent guides for when AI answers get a business wrong, and the Public Corrections
+                  Protocol, an open standard for publishing a correction. Not affiliated with Google, OpenAI,
+                  Microsoft, Apple or Perplexity.
                 </p>
+              </div>
+              <div>
+                <h4>Fix it</h4>
+                <a href="/fix">Fix desk</a>
+                <a href="/fix/ai-overview-wrong-information">AI Overview is wrong</a>
+                <a href="/fix/how-to-remove-ai-overview">Remove AI Overviews</a>
+                <a href="/fix/wrong-business-hours-address-phone">Hours, address or phone wrong</a>
+                <a href="/report">Report guides</a>
+                <a href="/tools">Free tools</a>
+                <a href="/examples">Real examples</a>
               </div>
               <div>
                 <h4>Standard</h4>

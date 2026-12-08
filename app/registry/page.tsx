@@ -29,7 +29,7 @@ const datasetJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   name: 'corrections.txt public registry',
-  description: 'Formal, evidenced, domain-verified corrections filed by organizations against false or outdated claims made about them by AI systems. CC0 public domain.',
+  description: 'Formal, evidenced, domain verified corrections filed by organizations against false or outdated claims made about them by AI systems. CC0 public domain.',
   license: 'https://creativecommons.org/publicdomain/zero/1.0/',
   creator: { '@type': 'Person', name: 'Pierre Subeh', url: 'https://www.pierresubeh.com' },
   distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE_URL}/api/registry.json` }, { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE_URL}/feed.xml` }],
@@ -75,7 +75,8 @@ export default async function RegistryPage() {
           </p>
           {rows.length === 0 ? (
             <p style={{ fontFamily: 'var(--serif)', color: 'var(--ink-soft)' }}>
-              The registry opened today. <a href="/wizard" style={{ color: 'var(--accent)' }}>File the first correction.</a>
+              No verified corrections are listed yet. A record appears once its corrections.json is confirmed live on
+              the publisher&rsquo;s own domain. <a href="/wizard" style={{ color: 'var(--accent)' }}>File a correction.</a>
             </p>
           ) : (
             <div style={{ maxWidth: 820 }}>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   validateFile,
   buildCorrectionsHtml,
@@ -29,6 +29,25 @@ export default function WizardClient() {
   const [tab, setTab] = useState<'json' | 'page' | 'submit'>('json');
   const [submitState, setSubmitState] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+
+  // Prefill from the AI error report generator (/tools/report-pack). Only
+  // known values are accepted; everything stays in the browser.
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    if (![...p.keys()].length) return;
+    const text = (k: string, max: number) => (p.get(k) || '').slice(0, max);
+    if (p.get('org')) setOrgName(text('org', 200));
+    if (p.get('domain')) setDomain(text('domain', 253));
+    if (p.get('claim')) setClaim(text('claim', 500));
+    if (p.get('correction')) setCorrection(text('correction', 1000));
+    if (p.get('evidence')) setEvidence(text('evidence', 4000));
+    const eng = p.get('engine');
+    if (eng && (ENGINE_NAMES as readonly string[]).includes(eng)) setEngine(eng);
+    const cat = p.get('category');
+    if (cat && (CATEGORIES as readonly string[]).includes(cat)) setCategory(cat);
+    const obs = p.get('observed');
+    if (obs && /^\d{4}-\d{2}-\d{2}$/.test(obs)) setObservedOn(obs);
+  }, []);
 
   const record: CorrectionRecord = useMemo(
     () => ({
@@ -246,9 +265,9 @@ export default function WizardClient() {
                   </button>
                 </div>
                 <p style={{ fontSize: 13.5, color: 'var(--ink-faint)', marginTop: 14 }}>
-                  Publish at https://{file.publisher.domain}/corrections. It includes ClaimReview structured data
-                  and wraps the false claim in data-nosnippet. Style it to match your site; the structure is what
-                  matters.
+                  Publish at https://{file.publisher.domain}/corrections. It leads with the correct fact, wraps the
+                  false claim in data-nosnippet, and includes ClaimReview structured data (which Google is phasing
+                  out of Search results). Style it to match your site; the structure is what matters.
                 </p>
               </>
             ) : (
@@ -260,9 +279,9 @@ export default function WizardClient() {
         {tab === 'submit' ? (
           <div style={{ marginTop: 28 }}>
             <p style={{ color: 'var(--ink-soft)', fontSize: 15 }}>
-              Submitting adds your record to the public Corrections Registry: one open, journalist mined stream of
-              everything AI systems are getting wrong about organizations. The registry re-validates your record,
-              then verifies it by fetching your live corrections.json. Registry data is public domain.
+              Submitting adds your record to the public Corrections Registry, an open feed of corrections that
+              organizations have filed about themselves. The registry validates your record again, then verifies it
+              by fetching your live corrections.json. Registry data is public domain.
             </p>
             <div className="btn-row">
               <button className="btn primary" onClick={submitToRegistry} disabled={!ready}>

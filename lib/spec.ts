@@ -1,6 +1,8 @@
-// CORRECTIONS/1.0 — shared types and validation, used by the validator page,
-// the wizard, and the registry API. Hand-rolled so the exact same logic runs
+// CORRECTIONS/1.0: shared types and validation, used by the validator page,
+// the wizard, and the registry API. Hand rolled so the exact same logic runs
 // in the browser and on the server with zero dependencies.
+
+import { SITE_URL } from './site';
 
 export const SPEC_VERSION = '1.0';
 
@@ -9,7 +11,7 @@ export type Status = (typeof STATUSES)[number];
 
 // Only objectively verifiable categories are valid. This constraint is the
 // spec's defense against spin: records disputing opinions, reviews, or
-// third-party allegations are rejected by every conforming validator.
+// third party allegations are rejected by every conforming validator.
 export const CATEGORIES = [
   'existence',
   'hours',
@@ -191,18 +193,44 @@ export function validateFile(input: unknown): ValidationIssue[] {
   return issues;
 }
 
-// The canonical phrasing pattern for the human-readable page. The false claim
-// is wrapped in data-nosnippet so engines cannot quote it without the negation.
+function statusPhrase(status: Status): string {
+  return status === 'outdated'
+    ? 'That information is outdated.'
+    : status === 'misattributed'
+      ? 'That is misattributed.'
+      : status === 'missing-context'
+        ? 'That is missing essential context.'
+        : 'That is incorrect.';
+}
+
+// The canonical phrasing pattern for the human readable page. The correct
+// fact leads; the false claim follows as a quotation, wrapped in
+// data-nosnippet on the page so a snippet cannot repeat it on its own.
 export function canonicalPhrasing(rec: CorrectionRecord): string {
-  const statusPhrase =
-    rec.status === 'outdated'
-      ? 'This information is outdated.'
-      : rec.status === 'misattributed'
-        ? 'This is misattributed.'
-        : rec.status === 'missing-context'
-          ? 'This is missing essential context.'
-          : 'This is incorrect.';
-  return `Some AI systems have stated that ${rec.observed_claim.replace(/\.\s*$/, '')}. ${statusPhrase} ${rec.correction} (as of ${rec.effective_date})`;
+  return `${rec.correction} (as of ${rec.effective_date}) Some AI systems have stated that ${rec.observed_claim.replace(/\.\s*$/, '')}. ${statusPhrase(rec.status)}`;
+}
+
+export function escapeHtml(s: string): string {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** JSON for an inline script tag: characters that could close the tag are escaped. */
+function jsonForScript(obj: unknown): string {
+  return JSON.stringify(obj).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+}
+
+function safeHref(u: string): string | null {
+  try {
+    const url = new URL(u);
+    return url.protocol === 'http:' || url.protocol === 'https:' ? url.toString() : null;
+  } catch {
+    return null;
+  }
 }
 
 export function claimReviewJsonLd(file: CorrectionsFile, rec: CorrectionRecord): object {
@@ -223,7 +251,7 @@ export function claimReviewJsonLd(file: CorrectionsFile, rec: CorrectionRecord):
       '@type': 'Organization',
       name: file.publisher.name,
       url: `https://${file.publisher.domain}`,
-      description: 'First-party corrections desk of the organization the claim concerns, published under CORRECTIONS/1.0.',
+      description: 'First party corrections desk of the organization the claim concerns, published under CORRECTIONS/1.0.',
     },
     reviewRating: {
       '@type': 'Rating',
@@ -243,16 +271,25 @@ export function claimReviewJsonLd(file: CorrectionsFile, rec: CorrectionRecord):
 }
 
 export function buildCorrectionsHtml(file: CorrectionsFile): string {
+  const e = escapeHtml;
+  const name = e(file.publisher.name);
+  const domain = e(file.publisher.domain);
   const items = file.records
     .map((rec) => {
-      const jsonLd = JSON.stringify(claimReviewJsonLd(file, rec));
-      const statusLabel = rec.status.replace('-', ' ');
-      return `  <article id="${rec.id}">
-    <h2>Correction ${rec.id}</h2>
-    <p><strong>Status:</strong> ${statusLabel} · <strong>Category:</strong> ${rec.category} · <strong>Effective:</strong> ${rec.effective_date}</p>
-    <p data-nosnippet>Some AI systems have stated that: "${rec.observed_claim}"</p>
-    <p><strong>${rec.status === 'outdated' ? 'This information is outdated.' : 'This is incorrect.'}</strong> ${rec.correction}</p>
-    <p>Evidence: ${rec.evidence.map((u) => `<a href="${u}">${u}</a>`).join(' · ')}</p>
+      const jsonLd = jsonForScript(claimReviewJsonLd(file, rec));
+      const statusLabel = e(rec.status.replace('-', ' '));
+      const evidence = rec.evidence
+        .map((u) => {
+          const href = safeHref(u);
+          return href ? `<a href="${e(href)}">${e(u)}</a>` : e(u);
+        })
+        .join(' · ');
+      return `  <article id="${e(rec.id)}">
+    <h2>Correction ${e(rec.id)}</h2>
+    <p><strong>${e(rec.correction)}</strong> (as of ${e(rec.effective_date)})</p>
+    <p data-nosnippet>Some AI systems have stated: &ldquo;${e(rec.observed_claim)}&rdquo;. ${e(statusPhrase(rec.status))}</p>
+    <p>Status: ${statusLabel} · Category: ${e(rec.category)} · Effective: ${e(rec.effective_date)}</p>
+    <p>Evidence: ${evidence}</p>
     <script type="application/ld+json">${jsonLd}</script>
   </article>`;
     })
@@ -263,17 +300,17 @@ export function buildCorrectionsHtml(file: CorrectionsFile): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Corrections · ${file.publisher.name}</title>
-  <meta name="description" content="The official corrections desk of ${file.publisher.name}. Formal corrections to false or outdated statements made about ${file.publisher.name} by AI systems, published under CORRECTIONS/1.0." />
-  <link rel="alternate" type="application/json" href="https://${file.publisher.domain}/.well-known/corrections.json" />
+  <title>Corrections · ${name}</title>
+  <meta name="description" content="The official corrections page of ${name}: current, evidenced facts correcting false or outdated statements about ${name} in AI generated answers, published under CORRECTIONS/1.0." />
+  <link rel="alternate" type="application/json" href="https://${domain}/.well-known/corrections.json" />
 </head>
 <body>
   <h1>Corrections</h1>
-  <p>This is the official corrections desk of ${file.publisher.name}. Each entry below formally corrects a false or outdated statement that has been observed in AI generated answers about ${file.publisher.name}. Machine readable version: <a href="https://${file.publisher.domain}/.well-known/corrections.json">corrections.json</a>. Published under the <a href="https://correctionstxt.org/spec">CORRECTIONS/1.0 open standard</a>.</p>
+  <p>This is the official corrections page of ${name}. Each entry below states the correct, current fact first, then the false or outdated statement it corrects, as observed in AI generated answers about ${name}. Machine readable version: <a href="https://${domain}/.well-known/corrections.json">corrections.json</a>. Published under the <a href="${e(SITE_URL)}/spec">CORRECTIONS/1.0 open standard</a>.</p>
 
 ${items}
 
-  <p>Last updated ${file.updated}. This page follows CORRECTIONS/1.0, the open corrections standard for the AI mediated web.</p>
+  <p>Last updated ${e(file.updated)}. This page follows CORRECTIONS/1.0, an open standard for publishing corrections.</p>
 </body>
 </html>`;
 }

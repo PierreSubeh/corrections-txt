@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const alt = 'corrections.txt: the Public Corrections Protocol';
+export const alt = 'corrections.txt: what actually works when AI gets your business wrong';
 
 export default function OgImage() {
   return new ImageResponse(
@@ -26,7 +26,7 @@ export default function OgImage() {
           }}
         >
           <div style={{ display: 'flex', fontSize: 24, letterSpacing: 4, color: '#a42b22', fontWeight: 600 }}>
-            CORRECTIONS/1.0 · AN OPEN STANDARD
+            FREE GUIDES · FIX IT · REPORT IT · CHECK AGAIN
           </div>
           <div
             style={{
@@ -38,7 +38,7 @@ export default function OgImage() {
               maxWidth: 1000,
             }}
           >
-            Newspapers have run corrections for two centuries. The AI answering questions about you has none.
+            AI saying something wrong about your business? Here is what actually works.
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', fontSize: 30, color: '#171512', fontWeight: 700 }}>

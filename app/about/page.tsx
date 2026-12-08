@@ -21,10 +21,10 @@ export default function About() {
         </p>
         <p>
           In 2026, AI answer engines mediate a growing share of what people learn about businesses, clinics,
-          schools, nonprofits, and public institutions. These systems make factual errors at scale, and there is
-          no corrections desk anywhere. No major AI provider operates a portal where an organization can formally
-          correct what the model says about it. The most common advice given to affected organizations is to
-          update their website and hope.
+          schools, nonprofits, and public institutions. These systems make factual errors, and there is no
+          corrections desk to take them to. No AI company lets an organization edit what it says about it. Each has
+          a feedback or report channel, and none promise a fix. The most common advice given to affected
+          organizations is to update their website and wait.
         </p>
         <p>
           corrections.txt replaces hope with a protocol. It gives any organization, from a village bakery to a
@@ -35,15 +35,24 @@ export default function About() {
         <h2>Why it is built this way</h2>
         <p>
           The protocol assumes nobody's cooperation. Engines have not agreed to read corrections files, so the
-          primary artifact is a crawlable page that retrieval systems surface naturally, reinforced with
-          ClaimReview structured data that engines already ingest. The registry adds discovery, IndexNow pings
-          add freshness signals, and the open feeds let researchers and journalists mine the record. Every layer
+          primary artifact is an ordinary crawlable page that leads with the correct fact. Records can also carry
+          ClaimReview structured data, which Google is phasing out of Search results, so the plain page does the
+          real work. The registry adds discovery through open JSON and RSS feeds that anyone can read. Every layer
           works without permission.
         </p>
         <p>
           The scope constraint, only objectively verifiable facts, exists so the standard cannot be turned into a
           reputation laundering tool. A corrections desk that could dispute allegations or reviews would be
           worthless to engines and dangerous to trust. This one cannot.
+        </p>
+
+        <h2>Guides for business owners</h2>
+        <p>
+          Most people who arrive here are not looking for a standard. They have found an AI answer that is wrong
+          about their business. The <a href="/fix">fix desk</a>, <a href="/report">report guides</a> and{' '}
+          <a href="/tools">free tools</a> cover what actually helps, checked against each company&rsquo;s own help
+          pages. corrections.txt is independent and is not affiliated with Google, OpenAI, Microsoft, Apple or
+          Perplexity.
         </p>
 
         <h2>Inventor</h2>

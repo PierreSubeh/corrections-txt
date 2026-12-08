@@ -34,7 +34,8 @@ export default function Spec() {
         <h2 id="abstract">1. Abstract</h2>
         <p>
           AI answer engines make factual claims about organizations at a scale no correction mechanism currently
-          addresses. No major engine operates a corrections portal. This document defines a standard by which any
+          addresses. No major engine lets an organization edit what it says; each offers feedback or reporting
+          channels, and none promise a correction. This document defines a standard by which any
           organization can publish formal, evidenced, machine readable corrections to false or outdated claims made
           about it by automated systems, at a predictable location, in a predictable format, with predictable
           semantics.
@@ -206,37 +207,47 @@ export default function Spec() {
         </p>
 
         <h2 id="page">6. The corrections page</h2>
-        <p>Each record on the human readable page follows the canonical phrasing pattern:</p>
+        <p>
+          Each record on the human readable page follows the canonical phrasing pattern, which leads with the
+          correct fact so the page never opens by repeating the error:
+        </p>
         <div className="rule">
-          Some AI systems have stated that [observed claim]. This is incorrect. [Correction] (as of
-          [effective date])
+          [Correction] (as of [effective date]) Some AI systems have stated that [observed claim]. That is
+          incorrect.
         </div>
         <ul>
           <li>
             The observed claim MUST be wrapped in an element carrying the{' '}
             <code className="inline">data-nosnippet</code> attribute, so search snippets cannot quote the false
-            claim without its negation.
+            claim without its correction.
           </li>
           <li>
             Each record SHOULD render ClaimReview structured data (schema.org) with the publisher as author,
             the observed claim as claimReviewed, and the status mapped to reviewRating. First party authorship
-            is disclosed in the author description. Engines already ingest ClaimReview; the protocol inherits
-            that path.
+            is disclosed in the author description. Google has announced it is{' '}
+            <a href="https://developers.google.com/search/docs/appearance/structured-data/factcheck">phasing out
+            ClaimReview in Search results</a>, though it remains supported in Google&rsquo;s Fact Check Explorer, so
+            publishers should treat the markup as supplementary: the visible page and the corrections file carry the
+            record.
           </li>
           <li>Each record is anchored at its id, so a correction has a permanent citable URL.</li>
         </ul>
 
         <h2 id="registry">7. Registry protocol</h2>
         <p>
-          A registry accepts POSTed records, re-validates them against this specification, and verifies domain
+          A registry accepts POSTed records, validates them again against this specification, and verifies domain
           control by fetching the publisher's corrections.json and confirming the record id is present. Verified
           records are republished in public JSON and RSS feeds under a public domain dedication. The reference
           registry operates at <a href="/registry">correctionstxt.vercel.app/registry</a> with an open API documented at{' '}
           <a href="/api/registry.json">/api/registry.json</a>.
         </p>
         <p>
-          On acceptance of a new record, a registry SHOULD ping IndexNow with the publisher's corrections page
-          URL, so engines that honor IndexNow re-crawl the page promptly.
+          On acceptance of a verified record, a registry SHOULD ping IndexNow with its own URLs that list the
+          record, such as its registry page and feeds. IndexNow only accepts URLs on a host that controls the
+          submitted key, so a registry cannot ping a publisher&rsquo;s page on the publisher&rsquo;s behalf.
+          Publishers who want their own corrections page recrawled SHOULD notify search engines for their own
+          domain, for example through IndexNow or a search engine&rsquo;s webmaster tools. Neither step guarantees a
+          recrawl.
         </p>
 
         <h2 id="metric">8. Time to correction</h2>
@@ -244,7 +255,7 @@ export default function Spec() {
           The protocol defines its own success metric. For a given record, time to correction for an engine is
           the number of days between the record's effective_date and the first date the engine's answer to the
           originating query no longer asserts the observed claim. Publishers and researchers measure it by
-          re-querying engines on a fixed schedule with the query that produced the error. Registry data plus time
+          querying engines again on a fixed schedule with the query that produced the error. Registry data plus time
           to correction measurements make engine responsiveness publicly comparable for the first time.
         </p>
 
@@ -259,7 +270,7 @@ export default function Spec() {
             constraint and the 280 character correction limit.
           </li>
           <li>
-            <strong>Conforming registry:</strong> re-validates, verifies domain control before marking a record
+            <strong>Conforming registry:</strong> validates again, verifies domain control before marking a record
             verified, and republishes under an open license.
           </li>
         </ul>
