@@ -28,7 +28,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Is Suggest description available for every profile?',
-    a: 'No. Google says the AI powered description option is available in select regions and languages. Whether or not you see it, you can always write the description yourself.',
+    a: 'No. Google says the option, which drafts a description with AI, is available in select regions and languages. Whether or not you see it, you can always write the description yourself.',
   },
 ];
 
@@ -78,7 +78,7 @@ export default function Page() {
       <ul>
         <li>
           <strong>Business descriptions.</strong> Written by the owner and editable. In select regions and languages,
-          Google offers an AI powered <em>Suggest description</em> option.
+          Google offers a <em>Suggest description</em> option that drafts one with AI.
         </li>
         <li>
           <strong>Editorial summaries.</strong> Written by Google&rsquo;s writers. You cannot edit them; you can
