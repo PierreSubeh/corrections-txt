@@ -165,7 +165,7 @@ export const REPORT_PAGES: PageMeta[] = [
     description:
       'Where the feedback button is on a Google AI Overview, what to write, when to use Google’s legal form instead, what happens after you report, and what to fix at the source.',
     short: 'Google AI Overviews',
-    blurb: 'Thumbs down, Report a problem, or the legal form for unlawful content.',
+    blurb: 'Thumbs down, Report a problem, or the legal troubleshooter for unlawful content.',
   },
   {
     path: '/report/google-business-profile-ai-description',
@@ -195,7 +195,7 @@ export const REPORT_PAGES: PageMeta[] = [
     description:
       'How to give feedback on a wrong Gemini answer, send feedback from Settings, report a legal issue, and fix the Google data Gemini draws on for your business.',
     short: 'Gemini',
-    blurb: 'Bad response feedback, Send feedback, or Report legal issue.',
+    blurb: 'Bad response, Send feedback in Settings, or Report legal issue.',
   },
   {
     path: '/report/copilot-bing',
@@ -203,7 +203,7 @@ export const REPORT_PAGES: PageMeta[] = [
     title: 'How to Report Wrong Information in Microsoft Copilot and Bing',
     h1: 'How to report wrong information about your business in Copilot and Bing.',
     description:
-      'Report a wrong Copilot or Bing answer, use the Bing Feedback link, update Bing Places, and request a refresh of outdated pages with the Bing Content Removal Tool.',
+      'Send feedback on a wrong Copilot answer, use the Bing Feedback link, update Bing Places, and ask Bing to drop an outdated copy of a changed page with the Content Removal Tool.',
     short: 'Copilot and Bing',
     blurb: 'Response feedback, Bing Feedback, Bing Places and the Content Removal Tool.',
   },
@@ -215,7 +215,7 @@ export const REPORT_PAGES: PageMeta[] = [
     description:
       'Use the flag icon under a Perplexity answer or open a support ticket, include the query link and the correct fact, and fix the pages Perplexity cites.',
     short: 'Perplexity',
-    blurb: 'Flag icon under the answer, or a support ticket with the query link.',
+    blurb: 'Flag icon under the answer, or a support ticket from your account settings.',
   },
 ];
 
@@ -226,7 +226,7 @@ export const TOOL_PAGES: PageMeta[] = [
     title: 'AI Error Report Generator for Google, ChatGPT, Gemini, Copilot and Perplexity',
     h1: 'AI error report generator.',
     description:
-      'Enter what the AI said and what is true. Get short, neutral report text sized for each engine’s feedback box, a screenshot checklist and a dated evidence log. Runs in your browser.',
+      'Enter what the AI said and what is true. Get short, neutral report text for each engine’s feedback form, a screenshot checklist and a dated evidence log. Runs in your browser.',
     short: 'AI error report generator',
     blurb: 'Short, neutral report text for each engine, plus a dated evidence log.',
   },
@@ -293,8 +293,20 @@ export const OFFICIAL = {
     url: 'https://support.google.com/webmasters/answer/9012289',
   },
   aiFeaturesDocs: {
-    label: 'Google Search Central: AI features and your website',
-    url: 'https://developers.google.com/search/docs/appearance/ai-features',
+    label: 'Google Search Central: Optimizing your website for generative AI features on Google Search',
+    url: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide',
+  },
+  genAiControls: {
+    label: 'Google Search Central: Control how your content is used for generative AI at Google',
+    url: 'https://developers.google.com/search/docs/fundamentals/gen-ai-controls',
+  },
+  searchGenAiControl: {
+    label: 'Search Console Help: Search generative AI control',
+    url: 'https://support.google.com/webmasters/answer/16908024',
+  },
+  webFilter: {
+    label: 'Google Search Help: Refine Google searches (search filters, including Web)',
+    url: 'https://support.google.com/websearch/answer/2466433',
   },
   claimReviewDocs: {
     label: 'Google Search Central: Fact Check (ClaimReview) markup, being phased out in Search',
@@ -331,6 +343,10 @@ export const OFFICIAL = {
   mapsEditPlace: {
     label: 'Google Maps Help: Edit place information in Google Maps',
     url: 'https://support.google.com/maps/answer/7084895',
+  },
+  mapsContentPolicy: {
+    label: 'Maps User Generated Content Policy Help: Prohibited and restricted content (incentives, selective solicitation)',
+    url: 'https://support.google.com/contributionpolicy/answer/7400114',
   },
   mapsReopenClosed: {
     label: 'Google Maps Help: Mark a place reopened or closed',
@@ -377,8 +393,12 @@ export const OFFICIAL = {
     url: 'https://support.microsoft.com/en-us/bing/send-feedback-or-report-a-concern',
   },
   bingContentRemoval: {
-    label: 'Bing Webmaster Tools: Content Removal Tool (sign in required)',
-    url: 'https://www.bing.com/webmasters/tools/contentremoval',
+    label: 'Bing Webmaster Tools Help: Content Removal Tool',
+    url: 'https://www.bing.com/webmasters/help/content-removal-cb6c294d',
+  },
+  copilotTransparency: {
+    label: 'Microsoft Support: Transparency note for Microsoft Copilot (feedback tool and Report a Concern)',
+    url: 'https://support.microsoft.com/en-us/privacy/microsoft-copilot/transparency-note',
   },
   bingWebmasterHelp: {
     label: 'Bing Webmaster Tools: Help documentation',
@@ -389,8 +409,8 @@ export const OFFICIAL = {
     url: 'https://www.bing.com/forbusiness',
   },
   indexNow: {
-    label: 'IndexNow.org',
-    url: 'https://www.indexnow.org/',
+    label: 'IndexNow.org: documentation (site owners submit their own URLs)',
+    url: 'https://www.indexnow.org/documentation',
   },
   appleBusiness: {
     label: 'Apple Business (formerly Apple Business Connect)',

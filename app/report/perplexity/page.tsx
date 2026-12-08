@@ -21,7 +21,7 @@ Cited source: [link], which [is outdated / is about a different business].`;
 const FAQS: Faq[] = [
   {
     q: 'Where is the report button in Perplexity?',
-    a: 'Use the flag icon below the answer. Perplexity’s help center also offers a support ticket through its support window.',
+    a: 'Use the flag icon below the answer. Perplexity’s help center also offers a support ticket through its support window, which opens from your account settings.',
   },
   {
     q: 'Is there an email address for reporting wrong Perplexity answers?',
@@ -58,7 +58,7 @@ export default function Page() {
       <Callout label="Where the button is">
         <ul>
           <li>Below the answer: the flag icon.</li>
-          <li>Or: a ticket through the support window in Perplexity&rsquo;s help center.</li>
+          <li>Or: a ticket through Perplexity&rsquo;s support window, opened from your account settings.</li>
           <li>Either way, include the query link, a description of the error and the result you expected.</li>
         </ul>
       </Callout>
@@ -67,7 +67,8 @@ export default function Page() {
       <p>
         Perplexity&rsquo;s help center article on{' '}
         <Official k="perplexityReport">reporting incorrect or inaccurate answers</Official> names two routes: the flag
-        icon below the answer, or a ticket through its support window. The issues it lists include misinformation and
+        icon below the answer, or a ticket through its support window, which opens from your account settings. The
+        issues it lists include misinformation and
         outdated information, which covers most wrong business facts.
       </p>
 
@@ -93,7 +94,7 @@ export default function Page() {
         </Step>
         <Step n={4} title="Or open a support ticket">
           <p>
-            If you need more room, create a ticket through the support window in Perplexity&rsquo;s help center. Include
+            If you need more room, create a ticket through the support window in your Perplexity account settings. Include
             the query URL, a description of the error, the expected result and your evidence.
           </p>
         </Step>

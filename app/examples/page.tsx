@@ -136,8 +136,9 @@ export default function Page() {
       <h2 id="resolved">A case that was resolved</h2>
 
       <CaseFile thread="copilotOffMarket" observed="This house for sale is off the market.">
-        Copilot in Bing said a house listed for sale was off the market. A moderator suggested confirming every listing
-        was active, reporting through the three dot menu and the Bing Feedback link with the active listing link, and
+        Copilot in Bing said a house listed for sale was off the market. An answer on the thread suggested confirming
+        every listing was active, reporting through the result&rsquo;s menu and the Bing Feedback link with the active
+        listing link, and
         the Content Removal Tool if that failed. The owner used the feedback route and it was corrected about a day
         later: one anecdote, not a typical timeline. See{' '}
         <a href="/report/copilot-bing">reporting wrong information in Copilot and Bing</a>.

@@ -184,7 +184,8 @@ export default function Page() {
         </li>
         <li>
           <strong>Collected info.</strong> Under <em>Edit profile</em>, <em>Collected info</em> shows details Google
-          gathered, with source and date. <Official k="gbpEdit">You can delete</Official> entries that are wrong.
+          gathered, with source and date, in select regions, languages and categories.{' '}
+          <Official k="gbpEdit">You can delete</Official> entries that are wrong.
         </li>
         <li>
           <strong>Core facts.</strong> Your name must match your real world signage. Check hours, special hours and

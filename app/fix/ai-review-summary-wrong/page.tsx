@@ -57,7 +57,7 @@ export default function Page() {
         '/fix/ai-defamation',
         '/examples',
       ]}
-      sources={['gbpSummaries', 'aioHelp', 'gbpEdit', 'gbpEditsStatus', 'mapsEditPlace', 'googleLegal']}
+      sources={['gbpSummaries', 'aioHelp', 'gbpEdit', 'mapsEditPlace', 'mapsContentPolicy', 'googleLegal']}
       threads={['competitorReviews', 'negativeUnsupported', 'noContactPoint']}
     >
       <Callout label="The short answer">
@@ -153,9 +153,10 @@ export default function Page() {
         <Step n={6} title="If the reviews are genuine, respond and fix the cause">
           <p>
             Reply publicly and calmly to the reviews behind the summary, and fix what they describe: slow replies,
-            missed appointments, unclear pricing. Keep asking customers for honest reviews in the normal way. Google
-            Maps content policies do not allow offering incentives for reviews or selectively asking only happy
-            customers, so never buy reviews or reward people for positive ones. If you believe a specific review is fake
+            missed appointments, unclear pricing. Keep asking customers for honest reviews in the normal way.
+            Google&rsquo;s <Official k="mapsContentPolicy">Maps content policy</Official> does not allow offering
+            incentives for reviews or selectively asking only happy customers, so never buy reviews or reward people for
+            positive ones. If you believe a specific review is fake
             or breaks those policies, flagging that review is a separate process from reporting a summary.
           </p>
         </Step>

@@ -34,7 +34,7 @@ export const ENGINES: Record<EngineKey, EngineInfo> = {
   gemini: {
     label: 'Gemini',
     limit: 500,
-    where: 'Bad response under the answer, then the feedback box.',
+    where: 'Bad response under the answer, then add a reason and details if offered.',
     guide: '/report/gemini',
     specName: 'gemini',
     subject: 'This Gemini response',
@@ -42,7 +42,7 @@ export const ENGINES: Record<EngineKey, EngineInfo> = {
   chatgpt: {
     label: 'ChatGPT',
     limit: 500,
-    where: 'Thumbs down under the message, then the feedback box.',
+    where: 'Thumbs down under the message, then Select an issue.',
     guide: '/report/chatgpt',
     specName: 'chatgpt',
     subject: 'This ChatGPT answer',
@@ -50,7 +50,7 @@ export const ENGINES: Record<EngineKey, EngineInfo> = {
   'copilot-bing': {
     label: 'Copilot or Bing',
     limit: 500,
-    where: 'Thumbs down on the response, or the Feedback link at the bottom of Bing results.',
+    where: 'Feedback on the Copilot response (usually thumbs down), or the Feedback link at the bottom of Bing results.',
     guide: '/report/copilot-bing',
     specName: 'copilot',
     subject: 'This answer',

@@ -21,7 +21,7 @@ Evidence: [link to a page that shows the correct fact]`;
 const FAQS: Faq[] = [
   {
     q: 'Where is the feedback button in Gemini?',
-    a: 'Below each response. Select Bad response, optionally choose a reason and add details, then Submit. For general feedback, go to Settings & help, then Send feedback. For a legal problem, select More below the response, then Report legal issue. You need to be signed in.',
+    a: 'Below each response. Select Bad response, optionally choose a reason and add details, then Submit. For general feedback, open Settings (Settings & help in some versions), then Send feedback. For a legal problem, select More below the response, then Report legal issue. You need to be signed in.',
   },
   {
     q: 'Gemini mixed my business up with another one. What do I report?',
@@ -58,7 +58,7 @@ export default function Page() {
             Below the response: <em>Bad response</em>, with an optional reason and details.
           </li>
           <li>
-            General feedback: <em>Settings &amp; help</em>, then <em>Send feedback</em>.
+            General feedback: <em>Settings</em>, then <em>Send feedback</em>.
           </li>
           <li>
             A legal problem: <em>More</em> below the response, then <em>Report legal issue</em>.
@@ -98,7 +98,8 @@ export default function Page() {
         </Step>
         <Step n={4} title="Send general feedback for a broader problem">
           <p>
-            At gemini.google.com, open <em>Settings &amp; help</em>, select <em>Send feedback</em>, describe the
+            At gemini.google.com, open <em>Settings</em> at the bottom (some versions call it{' '}
+            <em>Settings &amp; help</em>), select <em>Send feedback</em>, describe the
             problem, add a screenshot if you want, and select <em>Send</em>.
           </p>
         </Step>

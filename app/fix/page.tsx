@@ -102,7 +102,7 @@ const PLACES: Record<string, Place> = {
     label: 'Gemini',
     sub: 'gemini.google.com or the app',
     guide: '/report/gemini',
-    report: 'Select Bad response under the answer and choose a reason, or use Settings and help, then Send feedback.',
+    report: 'Select Bad response under the answer and choose a reason, or open Settings, then Send feedback.',
   },
   chatgpt: {
     label: 'ChatGPT',
@@ -115,13 +115,13 @@ const PLACES: Record<string, Place> = {
     sub: 'Including Bing Maps',
     guide: '/report/copilot-bing',
     report:
-      'Give thumbs down feedback on the response, use the Feedback link at the bottom of Bing results, and update Bing Places.',
+      'Use the feedback option on the Copilot response, the Feedback link at the bottom of Bing results, and update Bing Places.',
   },
   perplexity: {
     label: 'Perplexity',
     sub: 'Web or app',
     guide: '/report/perplexity',
-    report: 'Use the flag icon below the answer, or open a support ticket with the link to your query.',
+    report: 'Use the flag icon below the answer, or open a support ticket from your account settings with the link to your query.',
   },
   'apple-maps': {
     label: 'Apple Maps or Siri',

@@ -12,11 +12,12 @@ import {
 const PATH = '/fix/how-to-remove-ai-overview';
 export const metadata = guideMetadata(PATH);
 
-const SNIPPET_CODE = `<!-- Limit the text Google may show from this page, including in AI features -->
-<meta name="robots" content="max-snippet:80">
+const SNIPPET_CODE = `<!-- Keep this whole page out of snippets, which Google says also keeps it
+     from being used as a direct input for AI Overviews and AI Mode -->
+<meta name="robots" content="nosnippet">
 
-<!-- Or keep one passage out of snippets entirely -->
-<p><span data-nosnippet>This sentence will not be used as a snippet.</span></p>`;
+<!-- Or keep one passage out of previews, including AI features -->
+<p><span data-nosnippet>This sentence will not be shown as a preview.</span></p>`;
 
 const FAQS: Faq[] = [
   {
@@ -33,11 +34,11 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Can I stop Google from using my website in AI Overviews?',
-    a: 'Google says its snippet controls apply to AI features: nosnippet, data-nosnippet, max-snippet and noindex. They limit what Google shows from your own pages, including ordinary search snippets, so use them narrowly. They do not stop Google from using other sites that mention you.',
+    a: 'Yes, for your own site. Search Console has a Search generative AI control, which Google says was rolled out to all websites worldwide as of August 31, 2026. Excluding your site keeps its links and content out of AI Overviews, AI Mode and generative AI features in Discover, and Google says it is not used as a ranking signal elsewhere in Search. Page level controls such as nosnippet and max-snippet also work. None of these stop Google from using other sites that mention you.',
   },
   {
     q: 'Are browser extensions that hide AI Overviews safe?',
-    a: 'Some are, some are not. Any extension that changes Google results needs permission to read and change those pages, and some ask for access to every site you visit. Check who publishes it, what it can access and when it was last updated before installing one. We do not recommend any specific extension.',
+    a: 'They are third party tools, not made by Google, and some are safer than others. Any extension that changes Google results needs permission to read and change those pages, and some ask for access to every site you visit. Check who publishes it, what it can access and when it was last updated before installing one. We do not recommend any specific extension.',
   },
 ];
 
@@ -59,7 +60,7 @@ export default function Page() {
         '/fix/ai-defamation',
         '/tools/report-pack',
       ]}
-      sources={['aioHelp', 'chromeSiteSearch', 'aiFeaturesDocs', 'googleLegal', 'refreshOutdated']}
+      sources={['aioHelp', 'webFilter', 'chromeSiteSearch', 'searchGenAiControl', 'genAiControls', 'googleLegal', 'refreshOutdated']}
     >
       <Callout label="The short answer">
         <ul>
@@ -79,7 +80,8 @@ export default function Page() {
         Google&rsquo;s help page on <Official k="aioHelp">AI Overviews in Google Search</Official> answers this
         directly: AI Overviews are a core Google Search feature, in the same way knowledge panels are, and features
         cannot be turned off. The same page points to the one supported alternative, the Web filter, which shows only
-        text based links.
+        text based links without features like AI Overviews. Google also lists it among its{' '}
+        <Official k="webFilter">search filters</Official>.
       </p>
       <p>
         That page also covers the &ldquo;AI in Search&rdquo; setting in Google Labs. Labs is where Google tests new
@@ -92,8 +94,8 @@ export default function Page() {
         <Step n={1} title="Use the Web filter after you search">
           <p>
             Search as usual. In the row of filters under the search box (All, Images, News and so on), select{' '}
-            <em>Web</em>. If you do not see it in the row, look under <em>More</em>. The page reloads with links only:
-            no AI Overview and no other result features.
+            <em>Web</em>. The filters change order from search to search, so if you do not see it in the row, look
+            under <em>More</em>. The page reloads with text links only, without the AI Overview.
           </p>
           <p>You need to do this for each new search, because Google does not remember it as a setting.</p>
         </Step>
@@ -117,8 +119,9 @@ export default function Page() {
         <Step n={3} title="Skip the tricks and unknown extensions">
           <p>
             Tricks that circulate online, such as adding certain words to every search, are not documented by Google
-            and change without warning. Extensions that hide AI Overviews need permission to read and change Google
-            pages at the very least, and some ask for access to every site you visit. If you want one, check the
+            and change without warning. Extensions that hide AI Overviews are made by third parties, not Google. They
+            need permission to read and change Google pages at the very least, and some ask for access to every site
+            you visit. If you want one, check the
             publisher, the permissions it asks for and when it was last updated. We do not recommend any.
           </p>
         </Step>
@@ -154,24 +157,38 @@ export default function Page() {
         </li>
       </ul>
 
-      <h2 id="snippets">Keeping your own pages out of AI Overviews</h2>
+      <h2 id="snippets">Keeping your own site out of AI Overviews</h2>
       <p>
-        Some site owners want the opposite problem solved: their own content quoted less. Google&rsquo;s documentation
-        on <Official k="aiFeaturesDocs">AI features and your website</Official> says the usual snippet controls apply
-        to AI Overviews and AI Mode. You can use <code className="inline">nosnippet</code>,{' '}
-        <code className="inline">data-nosnippet</code>, <code className="inline">max-snippet</code> or{' '}
-        <code className="inline">noindex</code> to limit what Google shows from your pages.
+        Some site owners want a different problem solved: their own content used less. Google now offers two levels of
+        control.
       </p>
+      <ul>
+        <li>
+          <strong>The whole site.</strong> In Search Console, the{' '}
+          <Official k="searchGenAiControl">Search generative AI control</Official> (under Settings) lets a property
+          owner exclude the site&rsquo;s links and content from AI Overviews, AI Mode and generative AI features in
+          Discover. Google says it was rolled out to all websites worldwide as of August 31, 2026, that changes
+          generally take a few days, and that the setting is not used as a ranking signal elsewhere in Search.
+        </li>
+        <li>
+          <strong>Single pages or passages.</strong> Google&rsquo;s page on{' '}
+          <Official k="genAiControls">controlling generative AI use of your content</Official> says{' '}
+          <code className="inline">nosnippet</code> and <code className="inline">max-snippet</code> can stop content
+          being used as a direct input for AI Overviews and AI Mode, <code className="inline">data-nosnippet</code>{' '}
+          hides a passage from previews, and <code className="inline">noindex</code> removes a page from Search
+          entirely.
+        </li>
+      </ul>
       <CopyBlock
-        label="Snippet controls, for a web developer"
+        label="Page controls, for a web developer"
         text={SNIPPET_CODE}
-        note="These affect ordinary search snippets too, and noindex removes the page from Google Search entirely. Use them only where you mean it."
+        note="nosnippet also removes the ordinary search snippet, and noindex removes the page from Google Search entirely. Use them only where you mean it."
       />
       <p>
-        Two cautions. First, these controls only cover pages you publish; they do nothing about other sites that
-        mention you. Second, hiding your own accurate pages can make a wrong answer more likely, because the overview
-        has less correct material to draw on. For most businesses, clear and current facts on your site do more good
-        than hiding them.
+        Two cautions. First, these controls only cover your own site; they do nothing about other sites that mention
+        you, so an overview about your business can still appear. Second, hiding your own accurate pages can make a
+        wrong answer more likely, because the overview has less correct material to draw on. For most businesses,
+        clear and current facts on your site do more good than hiding them.
       </p>
 
       <h2 id="why">Why AI Overviews cannot simply be removed</h2>

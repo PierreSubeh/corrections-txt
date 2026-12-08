@@ -37,7 +37,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Can I turn off AI Overviews for searches about my business?',
-    a: 'No. AI Overviews are a core Search feature and there is no setting that removes them for a business. Individual searchers can use the Web filter to see links only. Site owners can limit how their own pages are quoted with snippet controls, which also affects normal search snippets.',
+    a: 'No. AI Overviews are a core Search feature and there is no setting that removes them for searches about a business. Individual searchers can use the Web filter to see links only. Site owners can keep their own site out of AI Overviews with the Search generative AI control in Search Console, but that only covers your own pages: an overview can still be built from other sites, and you lose the chance for it to cite your correct facts.',
   },
 ];
 

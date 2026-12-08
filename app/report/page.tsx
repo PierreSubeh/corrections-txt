@@ -9,7 +9,7 @@ const ROWS: { engine: string; button: string; legal: string; guide: string }[] =
   {
     engine: 'Google AI Overviews',
     button: 'Thumbs down under the overview, then Report a problem',
-    legal: 'Google legal troubleshooter, AI Overviews and AI Mode option',
+    legal: 'Google legal troubleshooter, AI Overviews or AI Mode option',
     guide: '/report/google-ai-overview',
   },
   {
@@ -20,7 +20,7 @@ const ROWS: { engine: string; button: string; legal: string; guide: string }[] =
   },
   {
     engine: 'Gemini',
-    button: 'Bad response under the answer, or Settings and help, then Send feedback',
+    button: 'Bad response under the answer, or Settings, then Send feedback',
     legal: 'More, then Report legal issue',
     guide: '/report/gemini',
   },
@@ -32,13 +32,13 @@ const ROWS: { engine: string; button: string; legal: string; guide: string }[] =
   },
   {
     engine: 'Copilot and Bing',
-    button: 'Feedback on the response; Feedback link at the bottom of Bing',
-    legal: 'Microsoft Bing report a concern',
+    button: 'Feedback on the Copilot response; Feedback link at the bottom of Bing',
+    legal: 'Microsoft Report a Concern',
     guide: '/report/copilot-bing',
   },
   {
     engine: 'Perplexity',
-    button: 'Flag icon below the answer, or a support ticket',
+    button: 'Flag icon below the answer, or a support ticket from account settings',
     legal: 'Support ticket',
     guide: '/report/perplexity',
   },
@@ -126,8 +126,8 @@ export default function ReportIndex() {
           </li>
         </ul>
         <p>
-          The <a href="/tools/report-pack">AI error report generator</a> writes this for you, sized for each
-          engine&rsquo;s feedback box, and keeps a dated log. If you have not fixed the source yet, start at the{' '}
+          The <a href="/tools/report-pack">AI error report generator</a> writes this for you, kept short for each
+          engine&rsquo;s feedback form, and keeps a dated log. If you have not fixed the source yet, start at the{' '}
           <a href="/fix">fix desk</a>.
         </p>
 

@@ -187,7 +187,7 @@ export default function Page() {
             <Official k="aioHelp">AI Overview</Official>, select the thumbs down icon, then <em>Report a problem</em>.
             In <Official k="geminiFeedback">Gemini</Official>, select <em>Bad response</em> while signed in. In{' '}
             <Official k="perplexityReport">Perplexity</Official>, use the flag icon under the answer. ChatGPT and
-            Copilot take a thumbs down with a short description; see our <a href="/report/chatgpt">ChatGPT</a> and{' '}
+            Copilot have feedback on each response; see our <a href="/report/chatgpt">ChatGPT</a> and{' '}
             <a href="/report/copilot-bing">Copilot</a> guides.
           </p>
           <CopyBlock

@@ -93,8 +93,8 @@ export default function Page() {
         </Step>
         <Step n={3} title="Sign in to an official site or profile">
           <p>
-            Google asks you to sign in to one of the official sites or profiles listed for the entity, such as your
-            website through Search Console, a YouTube channel or another official profile. If Google cannot identify
+            Google asks you to sign in to one of the official sites or profiles listed for the entity. Its help page
+            names Search Console for your website, YouTube, and social profiles such as Facebook and X (Twitter). If Google cannot identify
             the sites associated with you, it prompts you for more information.
           </p>
         </Step>
@@ -109,8 +109,8 @@ export default function Page() {
       <HowTo>
         <Step n={1} title="Sign in with the verified account">
           <p>
-            Use the Google Account you verified with, and make sure Web &amp; App Activity is turned on for that
-            account.
+            Use the Google Account you verified with. Google asks you to check that Search Services History is turned
+            on for that account.
           </p>
         </Step>
         <Step n={2} title="Open Suggest edits">
@@ -178,8 +178,8 @@ export default function Page() {
 
       <h2 id="not-verified">If you are not verified: the Feedback link</h2>
       <p>
-        Anyone can send feedback on a knowledge panel without claiming it. Below the panel, select{' '}
-        <em>Feedback</em>, then the flag next to the fact that is wrong. Describe the problem and add links that show
+        Anyone can send feedback on a knowledge panel without claiming it. Select <em>Feedback</em> on the panel or at
+        the bottom of the results page, point to the fact that is wrong, describe the problem and add links that show
         the correct information. Google does not publish a review time for this route, and verified feedback carries
         a clearer process, so claim the panel if you can. The steps are on Google&rsquo;s{' '}
         <Official k="kpFeedback">knowledge panel feedback</Official> page.

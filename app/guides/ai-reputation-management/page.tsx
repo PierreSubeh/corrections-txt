@@ -34,7 +34,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Should I block AI features from using my website?',
-    a: 'Think carefully first. Google’s snippet controls limit what is shown from your pages in Search, including AI features, but they also affect ordinary search snippets. They cannot stop an AI answer from repeating what other sites say about you, and they can remove your own correct facts from the picture.',
+    a: 'Think carefully first. Google’s Search generative AI control in Search Console, and page level controls such as nosnippet, keep your own content out of AI Overviews and AI Mode. They cannot stop an AI answer from repeating what other sites say about you, and they remove your own correct facts from the picture.',
   },
 ];
 
@@ -54,6 +54,8 @@ export default function Page() {
       sources={[
         'aioHelp',
         'aiFeaturesDocs',
+        'searchGenAiControl',
+        'genAiControls',
         'gbpEdit',
         'bingPlaces',
         'appleBusiness',
@@ -110,13 +112,15 @@ export default function Page() {
         pages.
       </p>
 
-      <h3>3. Snippet controls on your pages</h3>
+      <h3>3. Opting your own site out of AI features</h3>
       <p>
-        Google&rsquo;s <Official k="aiFeaturesDocs">guidance on AI features</Official> says you can limit what is
-        shown from your pages in Search, including in AI features, with <code>nosnippet</code>,{' '}
-        <code>data-nosnippet</code>, <code>max-snippet</code> or <code>noindex</code>. These are blunt tools. They
-        also affect normal search snippets, they only cover your own pages, and they take effect after a recrawl. If you use one,{' '}
-        <code>data-nosnippet</code> on a single passage is the narrowest option.
+        Google now lets a site owner keep the whole site out of AI Overviews, AI Mode and generative AI features in
+        Discover with the <Official k="searchGenAiControl">Search generative AI control</Official> in Search Console,
+        rolled out to all websites as of August 31, 2026. Page level controls such as <code>nosnippet</code>,{' '}
+        <code>max-snippet</code> and <code>data-nosnippet</code> work on single pages or passages, as Google explains
+        in <Official k="genAiControls">its generative AI controls page</Official>. These only cover your own site, and
+        for most businesses they backfire: an overview about you can still be built from other pages, just without
+        your correct facts.
       </p>
 
       <h3>4. Your knowledge panel</h3>
@@ -172,8 +176,8 @@ export default function Page() {
         </li>
         <li>
           <strong>An off switch for your business.</strong> Google says AI Overviews are a core Search feature that
-          cannot be turned off. Searchers can pick the Web filter in their own searches, which
-          shows text links without AI Overviews.
+          cannot be turned off. You can keep your own site out of them, but not stop an overview about you. Searchers
+          can pick the Web filter in their own searches, which shows text links without AI Overviews.
         </li>
         <li>
           <strong>A paid route to removal.</strong> None of the help pages we checked describes one. Be cautious about

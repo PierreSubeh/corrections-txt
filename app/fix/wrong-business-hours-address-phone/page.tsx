@@ -105,7 +105,7 @@ export default function Page() {
             <tr>
               <td>Apple Maps, Siri</td>
               <td>Apple Business</td>
-              <td>None published; changes are reviewed</td>
+              <td>No general timeline; changes are reviewed</td>
             </tr>
             <tr>
               <td>ChatGPT, Perplexity</td>

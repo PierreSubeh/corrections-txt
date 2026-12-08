@@ -21,7 +21,7 @@ Evidence: [link to the live page or listing that shows the correct fact]`;
 const FAQS: Faq[] = [
   {
     q: 'Where do I report a wrong Copilot answer?',
-    a: 'Rate the response with thumbs down and describe the issue; where the icon sits depends on the app. For errors in Bing results, use the Feedback link at the bottom of the results page.',
+    a: 'Use the feedback option on the response, usually a thumbs down, and describe the issue; where it sits depends on the app. Microsoft also offers a Report a Concern form for Copilot. For errors in Bing results, use the Feedback link at the bottom of the results page.',
   },
   {
     q: 'How do I fix my business hours in Bing and Copilot?',
@@ -49,17 +49,17 @@ export default function Page() {
         '/fix/ai-confuses-business-with-another',
         '/report/chatgpt',
       ]}
-      sources={['bingConcern', 'bingPlaces', 'bingContentRemoval', 'bingWebmasterHelp', 'indexNow']}
+      sources={['copilotTransparency', 'bingConcern', 'bingPlaces', 'bingContentRemoval', 'bingWebmasterHelp', 'indexNow']}
       threads={['copilotOffMarket']}
     >
       <Callout label="Where the button is">
         <ul>
-          <li>A Copilot answer: thumbs down on the response, then describe the issue. The layout varies by app.</li>
           <li>
-            A Bing results page: the <em>Feedback</em> link at the bottom.
+            A Copilot answer: the feedback option on the response, usually a thumbs down, then describe the issue. The
+            layout varies by app.
           </li>
           <li>
-            A single Bing result: <em>Report a problem</em> in its three dot menu.
+            A Bing results page: the <em>Feedback</em> link at the bottom.
           </li>
           <li>Your business listing: Bing Places for Business at bing.com/forbusiness.</li>
           <li>An outdated copy of a changed page: the Content Removal Tool in Bing Webmaster Tools.</li>
@@ -70,8 +70,9 @@ export default function Page() {
       <p>
         Microsoft&rsquo;s page on <Official k="bingConcern">reporting a concern to Bing</Official> sends factual
         errors on Bing to the Feedback link at the bottom of the page, business details to Bing Places, and site owners
-        to Bing Webmaster Tools. For Copilot, Microsoft support describes rating a response with thumbs down and
-        describing the issue.
+        to Bing Webmaster Tools. For Copilot, Microsoft&rsquo;s{' '}
+        <Official k="copilotTransparency">Copilot transparency note</Official> says the Copilot experience includes a
+        feedback tool, and it links a Report a Concern form for content that needs more than a rating.
       </p>
       <p>
         Bing does not control what other websites publish. If the wrong fact lives on someone else&rsquo;s page,
@@ -85,7 +86,9 @@ export default function Page() {
         </Step>
         <Step n={2} title="Rate the Copilot response">
           <p>
-            Select thumbs down on the response and describe the issue with the correct fact and an evidence link.
+            Use the feedback option on the response, usually a thumbs down, and describe the issue with the correct
+            fact and an evidence link. Microsoft asks that reports include context and no passwords or other sensitive
+            personal information.
           </p>
         </Step>
         <Step n={3} title="Send Bing feedback">
@@ -96,8 +99,9 @@ export default function Page() {
         </Step>
         <Step n={4} title="Report the specific result">
           <p>
-            If one result carries the error, open its three dot menu and select <em>Report a problem</em>. A Microsoft
-            Q&amp;A moderator pointed to this route in the case below.
+            If one result carries the error and has a menu with a report option, use it. An answer on Microsoft
+            Q&amp;A pointed to this route in the case below; Microsoft&rsquo;s own help pages do not document the
+            exact menu.
           </p>
         </Step>
         <Step n={5} title="Update Bing Places">
@@ -134,8 +138,8 @@ export default function Page() {
       </p>
 
       <CaseFile thread="copilotOffMarket" observed="This house is off market.">
-        An owner selling a house found Copilot in Bing saying it was no longer for sale. A moderator suggested
-        confirming every listing source showed it as active, reporting it with Report a problem on the result and the
+        An owner selling a house found Copilot in Bing saying it was no longer for sale. An answer on the thread
+        suggested confirming every listing source showed it as active, reporting it with Report a problem on the result and the
         Feedback link at the bottom of Bing, with a link to the active listing, and trying the Content Removal Tool if
         that failed. The owner used the feedback route and said it was corrected about a day later. One anecdote, not a
         typical timeline.

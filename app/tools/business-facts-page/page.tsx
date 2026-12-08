@@ -103,17 +103,17 @@ export default function BusinessFactsPage() {
             <h3>Squarespace</h3>
             <p>
               Add a <em>Code</em> block, set it to HTML, and paste the full block. Squarespace&rsquo;s{' '}
-              <a href={SQUARESPACE_HELP} rel="noopener">code block help</a> says adding JavaScript to code blocks is
-              available on Core, Plus, Advanced, Business and Commerce plans. On other plans, paste the plain text
-              version into a text block instead.
+              <a href={SQUARESPACE_HELP} rel="noopener">code block help</a> says adding JavaScript to a code block
+              needs the Core, Plus or Advanced plan. On other plans, paste the plain text version into a text block
+              instead.
             </p>
 
             <h3>Wix</h3>
             <p>
               Wix handles the two parts separately. Add the facts as ordinary text on your page using the plain text
               version. Then add the schema through the page&rsquo;s SEO settings: <em>Pages &amp; Menu</em>, the more
-              actions icon next to the page, <em>Advanced SEO</em>, <em>Structured Data Markup</em>,{' '}
-              <em>Add New Markup</em>. Wix&rsquo;s{' '}
+              actions icon next to the page, <em>SEO Basics</em>, the <em>Advanced SEO</em> tab,{' '}
+              <em>Structured Data Markup</em>, <em>Add New Markup</em>. Wix&rsquo;s{' '}
               <a href={WIX_HELP} rel="noopener">structured data help</a> says it accepts JSON-LD under 7,000
               characters; if it rejects the script tags, paste only the part between them. Wix already adds Local
               Business markup to the homepage when a business name and location are set, so add yours to a different
