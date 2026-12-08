@@ -3,35 +3,35 @@ import { sql } from '@/lib/db';
 import { validateRecord, type CorrectionRecord } from '@/lib/spec';
 import { pingIndexNow } from '@/lib/indexnow';
 import { SITE_URL } from '@/lib/site';
+import { fetchCorrectionsFile } from '@/lib/fetch-corrections';
+import { clientIp, rateLimit } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 
 const DOMAIN_PATTERN = /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i;
+const USER_AGENT = 'corrections.txt registry verifier (+https://correctionstxt.vercel.app)';
 
+// Verification goes through safeFetch (no private, loopback, link local or
+// metadata targets, including after redirects), and a file only counts if it
+// is served from the publisher's own domain.
 async function verifyOnDomain(domain: string, recordId: string): Promise<{ verified: boolean; sourceUrl: string | null }> {
-  const candidates = [
-    `https://${domain}/.well-known/corrections.json`,
-    `https://${domain}/corrections.json`,
-  ];
-  for (const url of candidates) {
-    try {
-      const res = await fetch(url, {
-        signal: AbortSignal.timeout(6000),
-        headers: { 'User-Agent': 'corrections.txt registry verifier (+https://correctionstxt.vercel.app)' },
-      });
-      if (!res.ok) continue;
-      const data = (await res.json()) as { records?: { id?: string }[] };
-      if (Array.isArray(data.records) && data.records.some((r) => r?.id === recordId)) {
-        return { verified: true, sourceUrl: url };
-      }
-    } catch {
-      // try next candidate
-    }
+  const { found } = await fetchCorrectionsFile(domain, USER_AGENT, true);
+  const data = found?.file as { records?: { id?: string }[] } | undefined;
+  if (found && Array.isArray(data?.records) && data.records.some((r) => r?.id === recordId)) {
+    return { verified: true, sourceUrl: found.url };
   }
   return { verified: false, sourceUrl: null };
 }
 
 export async function POST(req: NextRequest) {
+  const limit = rateLimit(`registry:${clientIp(req.headers)}`, 10, 10 * 60_000);
+  if (!limit.ok) {
+    return NextResponse.json(
+      { error: `Too many submissions from your address. Try again in ${limit.retryAfter} seconds.` },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfter) } }
+    );
+  }
+
   let body: { publisher?: { name?: string; domain?: string }; record?: CorrectionRecord };
   try {
     body = await req.json();
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
   const name = body.publisher?.name?.trim();
   const record = body.record;
 
-  if (!domain || !DOMAIN_PATTERN.test(domain)) {
+  if (!domain || domain.length > 253 || !DOMAIN_PATTERN.test(domain)) {
     return NextResponse.json({ error: 'publisher.domain must be a bare domain (example.com).' }, { status: 400 });
   }
   if (!name) {
