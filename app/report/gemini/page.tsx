@@ -132,7 +132,7 @@ export default function Page() {
 
       <CaseFile thread="geminiMerge" observed="These two businesses are the same company.">
         An owner found Gemini merging details from their business and another with a similar name. Rating the answers
-        down and telling Gemini the two were not affiliated had not helped. A Platinum Product Expert suggested
+        down and telling Gemini the two were not affiliated had not helped. A Product Expert suggested
         checking Business Profile Manager for duplicate or merged notifications, then searching both businesses on
         Google Maps and suggesting edits on the listing that is wrong.
       </CaseFile>

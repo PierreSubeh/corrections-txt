@@ -153,7 +153,7 @@ export default function Page() {
           <p>
             Google reviews every edit. In{' '}
             <Official k="gbpEditsStatus">Understand what happens to your Business Profile edits</Official>, Google
-            lists three states: Accepted, Not approved and Pending. Most edits take about 10 minutes, some take up to
+            lists three states: Accepted, Not approved and Pending. Edits usually take about 10 minutes, and some take up to
             30 days. A rejected edit may be eligible for appeal.
           </p>
         </Step>

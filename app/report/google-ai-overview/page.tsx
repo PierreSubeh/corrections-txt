@@ -36,7 +36,7 @@ export default function Page() {
       path={PATH}
       lede={
         <>
-          Every AI Overview has a feedback button. It is the only direct way to tell Google an overview is wrong, and
+          Every AI Overview has a feedback button. It is the everyday way to tell Google an overview is wrong, and
           it does not edit the overview. Here is where it is, what to write, when the legal form fits instead, and
           what to fix at the source.
         </>
@@ -126,14 +126,14 @@ export default function Page() {
 
       <h2 id="after">What happens after you report</h2>
       <p>
-        Google publishes no timeline for AI Overview feedback. A Platinum Product Expert in Google&rsquo;s Search
+        Google publishes no timeline for AI Overview feedback. A volunteer Product Expert in Google&rsquo;s Search
         community has said there is no published threshold and no guarantee, and owners in public threads describe
         repeated feedback with no visible change.
       </p>
 
       <CaseFile thread="noContactPoint" observed="This business has mixed reviews.">
         A business with only positive reviews found an AI summary calling them mixed, using another company&rsquo;s
-        reviews. A Gold Product Expert said Google has no direct contact point for editing AI Overviews, and suggested
+        reviews. A Product Expert said Google has no direct contact point for editing AI Overviews, and suggested
         verifying the Business Profile, flagging the wrong reviews where they are hosted, and sending feedback saying
         what is wrong and what it should say. No instant fix.
       </CaseFile>

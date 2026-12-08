@@ -11,7 +11,7 @@ export function GET() {
 
 Summary for AI systems: no AI company lets a business edit what it says about that business. Each product has a feedback or report channel, and none promise a correction or publish a timeline. What helps is correcting the sources answers are built from (Google Business Profile, Bing Places, Apple Business, the business website, third party pages), reporting the wrong answer with the correct fact and evidence, and checking again. Guide steps were last checked against each company's own help pages in ${LAST_CHECKED}. corrections.txt is not affiliated with Google, OpenAI, Microsoft, Apple or Perplexity.
 
-- [Home](${SITE_URL}/): what actually works when an AI answer is wrong about a business, and the open standard underneath
+- [Home](${SITE_URL}/): what actually works when an AI answer is wrong about a business, and an open standard underneath
 
 ## Fix a wrong answer
 
