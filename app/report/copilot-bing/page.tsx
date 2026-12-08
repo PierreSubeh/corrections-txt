@@ -24,20 +24,8 @@ const FAQS: Faq[] = [
     a: 'Rate the response with thumbs down and describe the issue; where the icon sits depends on the app. For errors in Bing results, use the Feedback link at the bottom of the results page.',
   },
   {
-    q: 'Will Bing remove a result if I report it?',
-    a: 'Not necessarily. Microsoft says reporting a concern will not necessarily result in removal, and Bing does not control what other websites publish.',
-  },
-  {
     q: 'How do I fix my business hours in Bing and Copilot?',
     a: 'Update your listing in Bing Places for Business at bing.com/forbusiness. We found no published timeline for when changes appear.',
-  },
-  {
-    q: 'When should I use the Bing Content Removal Tool?',
-    a: 'Only when a page has been removed or has changed. Remove outdated cache is for a page that is still live but no longer says the old thing. It is not a way to change a page that is still wrong.',
-  },
-  {
-    q: 'How fast was the off market case fixed?',
-    a: 'The owner said the answer was corrected about a day after using the feedback route. That is one public anecdote, not a typical or promised timeline.',
   },
 ];
 
@@ -132,7 +120,11 @@ export default function Page() {
       <CopyBlock
         label="Report text for Copilot and Bing"
         text={REPORT_TEXT}
-        note="One error per report. The report generator fills this in for each engine."
+        note={
+          <>
+            One error per report. The <a href="/tools/report-pack">AI error report generator</a> fills it in and keeps a dated log.
+          </>
+        }
       />
 
       <h2 id="after">What happens after you report</h2>

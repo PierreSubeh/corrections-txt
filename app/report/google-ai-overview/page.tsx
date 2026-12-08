@@ -28,14 +28,6 @@ const FAQS: Faq[] = [
     q: 'Will reporting a wrong AI Overview remove it?',
     a: 'Not necessarily. Feedback is an input to Google, not an edit, and there is no published timeline. Fix the pages the overview cites as well, so a later overview has correct sources to draw on.',
   },
-  {
-    q: 'What does Google receive when I send feedback?',
-    a: 'Google says feedback includes your most recent search and its results, plus the category and details you add, so report from the search that shows the error.',
-  },
-  {
-    q: 'Should I use Google’s legal form for a wrong AI Overview?',
-    a: 'Only if you believe the content is unlawful, such as defamation. The legal troubleshooter has an option for AI Overviews and AI Mode and is separate from feedback. Speak to a lawyer before filing. This is not legal advice.',
-  },
 ];
 
 export default function Page() {
@@ -125,7 +117,11 @@ export default function Page() {
       <CopyBlock
         label="Report text for the AI Overview feedback box"
         text={REPORT_TEXT}
-        note="One error per report. The report generator fills this in for each engine."
+        note={
+          <>
+            One error per report. The <a href="/tools/report-pack">AI error report generator</a> fills it in and keeps a dated log.
+          </>
+        }
       />
 
       <h2 id="after">What happens after you report</h2>

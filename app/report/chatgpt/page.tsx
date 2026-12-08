@@ -27,10 +27,6 @@ const FAQS: Faq[] = [
     a: 'No. The request to remove personal data from ChatGPT responses is for individuals under privacy laws such as GDPR, submitted by the person or an authorized representative with ID or other proof. Company facts belong in feedback and in the sources.',
   },
   {
-    q: 'Does the Report Content form cover inaccurate information?',
-    a: 'Its list of reasons has no category for inaccurate information. The form is for potential policy violations and illegal content. For an ordinary factual mistake, use thumbs down on the message.',
-  },
-  {
     q: 'How long until ChatGPT stops giving the wrong answer?',
     a: 'OpenAI publishes no timeline and does not promise a change. It says reported domains and content may be reviewed by its Model Quality team, which is a review, not a correction on request.',
   },
@@ -128,7 +124,11 @@ export default function Page() {
       <CopyBlock
         label="Report text for ChatGPT feedback"
         text={REPORT_TEXT}
-        note="The report generator fills this in and sizes it for each engine."
+        note={
+          <>
+            The <a href="/tools/report-pack">AI error report generator</a> fills it in and keeps a dated log.
+          </>
+        }
       />
 
       <h2 id="after">What happens after you report</h2>
@@ -152,9 +152,6 @@ export default function Page() {
           individuals under privacy laws such as GDPR. The person concerned or an authorized representative submits
           it with government issued ID or other proof, and each case is weighed. It is not for business hours,
           services or company history.
-        </li>
-        <li>
-          <strong>The Report Content form for a simple mistake.</strong> It has no inaccurate information category.
         </li>
         <li>
           <strong>Arguing in the chat.</strong> There is no documented way that a correction typed into your

@@ -26,18 +26,6 @@ const FAQS: Faq[] = [
     q: 'Why is there no Claim this knowledge panel link for my business?',
     a: 'Google says not every knowledge panel can be claimed. If your business serves customers at a location or in a service area, the panel you see may be a Business Profile, which you manage from your Business Profile instead. If the panel is a knowledge panel and no claim link appears, you can still use the Feedback link below it.',
   },
-  {
-    q: 'How long does Google take to review knowledge panel feedback?',
-    a: 'For verified users, Google says it reviews feedback within a few days and emails a resolution, and that it can sometimes take longer. Google does not publish a timeline for feedback sent by people who are not verified.',
-  },
-  {
-    q: 'Can I write my own knowledge panel description?',
-    a: 'No. Google says descriptions come from other sources, cannot be edited, and that it cannot create a custom one. Ask the source to correct it. If that fails, send feedback with strong evidence; Google may remove the description, and its systems may pick one from another source.',
-  },
-  {
-    q: 'Someone else already claimed our knowledge panel. What now?',
-    a: 'Contact knowledge panel support from Google’s help page on getting verified. Google describes an account recovery process in which the current owners are emailed and given 3 business days to respond; if they do not, the panel can be claimed again.',
-  },
 ];
 
 export default function Page() {

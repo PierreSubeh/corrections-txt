@@ -24,20 +24,8 @@ const FAQS: Faq[] = [
     a: 'Below each response. Select Bad response, optionally choose a reason and add details, then Submit. For general feedback, go to Settings & help, then Send feedback. For a legal problem, select More below the response, then Report legal issue. You need to be signed in.',
   },
   {
-    q: 'What does Google receive when I send Gemini feedback?',
-    a: 'Google says feedback includes the conversation, any files you uploaded and content from connected apps. Report from a chat that contains nothing private.',
-  },
-  {
-    q: 'Why can I not add details to my feedback?',
-    a: 'Google says work accounts with Pro and school accounts cannot add additional feedback beyond the rating.',
-  },
-  {
     q: 'Gemini mixed my business up with another one. What do I report?',
     a: 'Rate the response with Bad response and say plainly that the details belong to a different business, naming it if you can. Then check your Business Profile for duplicate or merged notifications and suggest an edit on whichever Maps listing is wrong.',
-  },
-  {
-    q: 'How long does it take for Gemini to change a wrong answer?',
-    a: 'Google publishes no timeline for Gemini feedback and does not promise a change. Fixing your Business Profile, the other listing and your website is the part you control.',
   },
 ];
 
@@ -128,7 +116,11 @@ export default function Page() {
       <CopyBlock
         label="Report text for Gemini feedback"
         text={REPORT_TEXT}
-        note="The report generator fills this in for each engine."
+        note={
+          <>
+            The <a href="/tools/report-pack">AI error report generator</a> fills it in and keeps a dated log.
+          </>
+        }
       />
 
       <h2 id="after">What happens after you report</h2>

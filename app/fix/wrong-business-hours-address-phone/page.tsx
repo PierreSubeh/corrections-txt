@@ -2,7 +2,6 @@ import {
   GuideArticle,
   guideMetadata,
   Callout,
-  CaseFile,
   CopyBlock,
   HowTo,
   Step,
@@ -71,7 +70,6 @@ export default function Page() {
         'appleLocationAccuracy',
         'urlInspection',
       ]}
-      threads={['phoneMisattributed']}
     >
       <Callout label="The order that works">
         <ol>
@@ -189,11 +187,11 @@ export default function Page() {
         note="Keep it factual. One detail per suggestion is easier to review."
       />
 
-      <CaseFile thread="phoneMisattributed" observed="Call this number to reach a different company.">
-        An AI Overview kept giving a business&rsquo;s own number to people searching for a company it had once
-        worked for, apparently because of an old portfolio page. The practical advice was to add context to that
-        page, keep contact details marked up consistently on the site, and report the overview with screenshots.
-      </CaseFile>
+      <p>
+        Your own old pages can do the same damage. In one{' '}
+        <a href="/fix/ai-overview-wrong-information">public case</a>, an AI Overview gave a business&rsquo;s phone
+        number to people searching for a former client, because of an old portfolio page.
+      </p>
 
       <h2 id="bing">Bing or Bing Maps has your location wrong</h2>
       <p>

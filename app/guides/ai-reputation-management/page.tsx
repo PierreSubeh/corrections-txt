@@ -2,7 +2,6 @@ import {
   GuideArticle,
   guideMetadata,
   Callout,
-  CaseFile,
   CopyBlock,
   HowTo,
   Step,
@@ -71,6 +70,7 @@ export default function Page() {
         'claimReviewDocs',
       ]}
       threads={['noContactPoint']}
+      standard={false}
     >
       <Callout label="The short version">
         <ol>
@@ -152,6 +152,18 @@ export default function Page() {
         each route. It is not legal advice.
       </p>
 
+      <h3>8. A public corrections page on your own site</h3>
+      <p>
+        Everything above happens inside other companies&rsquo; systems. The one record you fully control is your own
+        site. <a href="/spec">corrections.txt</a> is an open standard for publishing a correction there: a plain
+        corrections page that leads with the correct fact, plus a machine readable file at
+        /.well-known/corrections.json listing the wrong claim, the correction and your evidence. It only covers
+        verifiable facts, not reviews or opinions. No AI engine has committed to reading it; it is an open proposal
+        that gives people, crawlers and agents one dated place to find your side. The{' '}
+        <a href="/wizard">wizard</a> writes both files, the <a href="/validator">validator</a> checks them, and
+        verified records are listed in the public <a href="/registry">registry</a>.
+      </p>
+
       <h2 id="does-not-exist">What does not exist</h2>
       <ul>
         <li>
@@ -181,12 +193,12 @@ export default function Page() {
         </li>
       </ul>
 
-      <CaseFile thread="noContactPoint" observed="This business has mixed reviews.">
-        A business with only positive reviews saw an AI summary call them mixed, because another company&rsquo;s
-        negative reviews had been pulled in. A volunteer Product Expert said there is no direct contact point at
-        Google for editing an AI Overview, and pointed the owner to the same controls listed above: a verified
-        profile, flagging the wrong reviews where they are hosted, and precise feedback.
-      </CaseFile>
+      <p>
+        Volunteers in Google&rsquo;s own help community say the same. In one{' '}
+        <a href="/examples#reviews">public case</a>, a Product Expert said there is no direct contact point at Google
+        for editing an AI Overview, and pointed the owner to the controls above: a verified profile, flagging wrong
+        reviews where they are hosted, and precise feedback.
+      </p>
 
       <h2 id="routine">A monthly routine you can run yourself</h2>
       <p>

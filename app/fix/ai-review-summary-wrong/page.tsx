@@ -35,10 +35,6 @@ const FAQS: Faq[] = [
     q: 'Should I get more positive reviews to change the summary?',
     a: 'Asking customers for honest reviews is normal, but Google Maps content policies do not allow offering incentives for reviews, selectively asking only happy customers, or posting content that does not reflect a genuine experience. Reviews gained that way can be removed and do not fix a misattribution.',
   },
-  {
-    q: 'Is a false AI review summary defamation?',
-    a: 'That is a legal question that depends on the facts and where you are. Google’s legal troubleshooter has a route for content in AI Overviews and AI Mode, including defamation of a business. Speak to a lawyer before filing. This is not legal advice.',
-  },
 ];
 
 export default function Page() {
@@ -62,15 +58,8 @@ export default function Page() {
         '/examples',
       ]}
       sources={['gbpSummaries', 'aioHelp', 'gbpEdit', 'gbpEditsStatus', 'mapsEditPlace', 'googleLegal']}
-      threads={['competitorReviews', 'noContactPoint', 'negativeUnsupported']}
+      threads={['competitorReviews', 'negativeUnsupported', 'noContactPoint']}
     >
-      <CaseFile thread="competitorReviews" observed="Reviews of this business are overwhelmingly negative.">
-        An owner found an AI Overview describing their reviews as overwhelmingly negative, drawing on reviews from a
-        competitor&rsquo;s website. They asked, as an advertiser too, how to correct or appeal it. The reply explained
-        that AI Overviews are generated automatically rather than reviewed by people, and pointed to the same feedback
-        option available to everyone.
-      </CaseFile>
-
       <Callout label="The short answer">
         <ol>
           <li>Record the summary and open every source it cites.</li>
@@ -80,6 +69,13 @@ export default function Page() {
           <li>If a claim is false and damaging, speak to a lawyer about the legal routes.</li>
         </ol>
       </Callout>
+
+      <CaseFile thread="competitorReviews" observed="Reviews of this business are overwhelmingly negative.">
+        An owner found an AI Overview describing their reviews as overwhelmingly negative, drawing on reviews from a
+        competitor&rsquo;s website. They asked, as an advertiser too, how to correct or appeal it. The reply explained
+        that AI Overviews are generated automatically rather than reviewed by people, and pointed to the same feedback
+        option available to everyone.
+      </CaseFile>
 
       <h2 id="sort">First, work out which kind of wrong it is</h2>
       <h3>1. It uses another company&rsquo;s reviews</h3>
@@ -100,13 +96,12 @@ export default function Page() {
         The route here is responding to reviews and fixing what caused them.
       </p>
 
-      <CaseFile thread="noContactPoint" observed="Customers leave mixed reviews.">
-        A business with only positive reviews saw an AI summary describe its reviews as mixed. The negative ones
-        belonged to a different company. A Gold Product Expert explained that Google has no direct contact point for
-        editing AI Overviews, and suggested completing and verifying the Business Profile, tracking down where the
-        wrong reviews came from and flagging them on that platform, and sending feedback naming the business, what was
-        wrong and what it should say. There was no instant fix.
-      </CaseFile>
+      <p>
+        Misattribution is common enough to have its own pattern. In{' '}
+        <a href="/report/google-ai-overview">another public case</a>, a business with only positive reviews was
+        summarized as mixed using a different company&rsquo;s reviews; the advice was to flag the wrong reviews where
+        they are hosted and send feedback saying what the summary should say.
+      </p>
 
       <h2 id="steps">When the review summary is wrong: step by step</h2>
       <HowTo>
@@ -209,10 +204,8 @@ export default function Page() {
 
       <h2 id="timeline">How long it takes</h2>
       <p>
-        No company publishes a timeline for AI review summaries to change after a report. Business Profile edits
-        usually take about 10 minutes and sometimes up to 30 days, but summaries and AI Overviews follow their own
-        schedule, which is not documented. Keep your evidence log, confirm any change with a fresh search, and report
-        again only when you have something new to show.
+        No company publishes a timeline for AI review summaries to change after a report. Keep your evidence log,
+        confirm any change with a fresh search, and report again only when you have something new to show.
       </p>
     </GuideArticle>
   );

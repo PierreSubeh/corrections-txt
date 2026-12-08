@@ -27,10 +27,6 @@ const FAQS: Faq[] = [
     a: 'No. Editorial summaries are written by Google and cannot be edited. You can report one in the Google Maps app with More, then Report summary. Google only removes editorial summaries that describe services the business does not offer.',
   },
   {
-    q: 'Will Google remove a negative summary of my reviews?',
-    a: 'Not for being negative. Google says it does not remove summaries for being unclear or negative. It does remove keywords and review snippets associated with an unrelated place, so report one that clearly comes from another business.',
-  },
-  {
     q: 'Is Suggest description available for every profile?',
     a: 'No. Google says the AI powered description option is available in select regions and languages. Whether or not you see it, you can always write the description yourself.',
   },
@@ -57,7 +53,7 @@ export default function Page() {
         '/tools/business-facts-page',
       ]}
       sources={['gbpDescription', 'gbpEdit', 'gbpEditsStatus', 'gbpSummaries', 'mapsEditPlace']}
-      threads={['gbpDescription', 'gbpServices']}
+      threads={['gbpDescription']}
     >
       <Callout label="Where the button is">
         <ul>
@@ -138,7 +134,11 @@ export default function Page() {
       <CopyBlock
         label="Report text for a suggested description"
         text={REPORT_TEXT}
-        note="The report generator can size this for other Google feedback boxes too."
+        note={
+          <>
+            The <a href="/tools/report-pack">AI error report generator</a> fills it in and keeps a dated log.
+          </>
+        }
       />
 
       <h2 id="after">What happens after you report</h2>
@@ -153,12 +153,6 @@ export default function Page() {
         It only removes keywords and review snippets associated with an unrelated place, and editorial summaries that
         describe services the business does not offer.
       </p>
-
-      <CaseFile thread="gbpServices" observed="Offers services this business does not provide.">
-        An owner found an AI services summary on their profile listing work they do not do, and customers were calling
-        angry. Replies suggested reporting it from the three dots next to the content, then contacting support if that
-        failed. The owner said the three dots report had not worked.
-      </CaseFile>
 
       <h2 id="does-not-work">What does not work</h2>
       <ul>

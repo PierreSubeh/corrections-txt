@@ -24,16 +24,8 @@ const FAQS: Faq[] = [
     a: 'Use the flag icon below the answer. Perplexity’s help center also offers a support ticket through its support window.',
   },
   {
-    q: 'What should I include in a Perplexity report?',
-    a: 'Perplexity asks for the URL of the query, a description of the error and the result you expected. Adding one link that proves the correct fact makes the report easier to check.',
-  },
-  {
     q: 'Is there an email address for reporting wrong Perplexity answers?',
     a: 'Perplexity’s help article on incorrect answers names the flag icon and a support ticket, not an email address. Use those two routes.',
-  },
-  {
-    q: 'How long does Perplexity take to fix a wrong answer?',
-    a: 'Perplexity does not publish a timeline or promise that an answer will change. Correcting the sources it cites is the part you control.',
   },
   {
     q: 'Why does Perplexity keep repeating the same error?',
@@ -78,10 +70,6 @@ export default function Page() {
         icon below the answer, or a ticket through its support window. The issues it lists include misinformation and
         outdated information, which covers most wrong business facts.
       </p>
-      <p>
-        The article does not give an email address for these reports, so use the flag or the ticket. Both let you send
-        the details Perplexity asks for.
-      </p>
 
       <h2 id="steps">The exact steps</h2>
       <HowTo>
@@ -122,17 +110,17 @@ export default function Page() {
       <CopyBlock
         label="Report text for Perplexity"
         text={REPORT_TEXT}
-        note="Works in the flag form or a support ticket. The report generator fills it in for you."
+        note={
+          <>
+            Works in the flag form or a support ticket. The <a href="/tools/report-pack">AI error report generator</a> fills it in and keeps a dated log.
+          </>
+        }
       />
 
       <h2 id="after">What happens after you report</h2>
       <p>
         Perplexity&rsquo;s article explains how to report, but it does not publish a timeline for reviewing reports or
         promise that an answer will change. A report is an input, not an edit.
-      </p>
-      <p>
-        Perplexity shows the sources behind its answers. As long as a cited page still carries the wrong fact, a later
-        answer can repeat it, which is why the sources matter as much as the flag.
       </p>
       <p>
         If the wrong answer is still showing after the cited pages have been corrected, send one new report. Say what
@@ -148,9 +136,6 @@ export default function Page() {
         <li>
           <strong>A report without the query link.</strong> Perplexity asks for it; without it the error is harder to
           find.
-        </li>
-        <li>
-          <strong>Contact routes found elsewhere.</strong> The help article names the flag and the ticket. Use those.
         </li>
         <li>
           <strong>Many identical flags.</strong> Repeats add no new information.

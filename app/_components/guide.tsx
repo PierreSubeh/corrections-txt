@@ -159,6 +159,7 @@ export function GuideArticle({
   sources,
   threads,
   related,
+  standard = true,
 }: {
   path: string;
   lede: ReactNode;
@@ -167,6 +168,8 @@ export function GuideArticle({
   sources?: OfficialKey[];
   threads?: ThreadKey[];
   related?: string[];
+  /** Show the note offering the corrections.txt standard. */
+  standard?: boolean;
 }) {
   const m = pageMeta(path);
   const graph: object[] = [articleJsonLd(m), breadcrumbJsonLd(m)];
@@ -183,6 +186,7 @@ export function GuideArticle({
         <p className="lede guide-lede">{lede}</p>
         <Byline />
         {children}
+        {standard ? <StandardNote /> : null}
         {faqs && faqs.length ? <FaqSection faqs={faqs} /> : null}
         {related && related.length ? <Related paths={related} /> : null}
         {(sources && sources.length) || (threads && threads.length) ? (
@@ -190,6 +194,35 @@ export function GuideArticle({
         ) : null}
       </div>
     </main>
+  );
+}
+
+/**
+ * Offers the open standard as the durable, public half of a correction.
+ * Honest about status: no engine has committed to reading it.
+ */
+export function StandardNote() {
+  return (
+    <aside className="notice standard-note" aria-label="Publish the correction on your own site">
+      <div className="notice-head">
+        <span className="tag">Make it part of the record</span>
+        <span className="rid">corrections.txt · an open standard</span>
+      </div>
+      <p className="notice-correction">
+        A report goes to one company and leaves no public trace. A correction you publish on your own site stays
+        there, dated and citable. corrections.txt is an open standard for doing that: a plain corrections page plus a
+        machine readable file at /.well-known/corrections.json, with the wrong claim, the correct fact and your
+        evidence. It covers verifiable facts such as hours, locations and contact details, not reviews or opinions.
+        No AI engine has committed to reading it; it is an open proposal that makes a correction easy for people,
+        crawlers and agents to find.
+      </p>
+      <div className="notice-dateline">
+        <a href="/wizard">Write one with the wizard</a>
+        <a href="/spec">Read the specification</a>
+        <a href="/validator">Validate a file</a>
+        <a href="/registry">Browse the registry</a>
+      </div>
+    </aside>
   );
 }
 

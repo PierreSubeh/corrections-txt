@@ -24,14 +24,6 @@ const FAQS: Faq[] = [
     a: 'Google offers an AI feature that can suggest a description from your profile and other sources such as your website. In a Business Profile Community thread, volunteers noted that profiles without an owner written description often end up with a generated one. Writing your own description in Edit profile is the direct fix.',
   },
   {
-    q: 'Can I edit a Google Maps editorial summary?',
-    a: 'No. Google says editorial summaries are written by its own writers and cannot be edited. Google does remove an editorial summary that describes services the business does not offer. Report it in the Google Maps app with More, then Report summary.',
-  },
-  {
-    q: 'Will Google remove a summary that is vague or unflattering?',
-    a: 'No. Google says it does not remove summaries for being unclear or negative. It only removes keywords and review snippets associated with an unrelated place, and editorial summaries that describe services the business does not offer.',
-  },
-  {
     q: 'Should I list services I do not offer so the AI stops guessing?',
     a: 'No. List only what you offer on your profile. On your own website, a short line naming common services you do not offer is fine and helps customers and engines alike.',
   },
@@ -64,13 +56,6 @@ export default function Page() {
       sources={['gbpDescription', 'gbpEdit', 'gbpEditsStatus', 'gbpSummaries', 'urlInspection', 'aioHelp']}
       threads={['gbpDescription', 'gbpServices']}
     >
-      <CaseFile thread="gbpDescription" observed="A description of this business that gets what it does wrong.">
-        An owner wanted a generative AI description removed from their Business Profile because it was wrong and
-        costing them customers, and could not find a person at Google to talk to. Community members explained that
-        profiles without their own description often receive a generated one, and that writing their own was the way
-        to replace it, with evidence ready if they needed to contact support.
-      </CaseFile>
-
       <Callout label="The short answer">
         <ol>
           <li>Work out which text is wrong: your profile description, your services, or a Maps summary.</li>
@@ -123,30 +108,19 @@ export default function Page() {
         </Step>
         <Step n={2} title="Write your own Business Profile description">
           <p>
-            Following Google&rsquo;s <Official k="gbpDescription">description help page</Official>: go to your
-            Business Profile, select <em>Edit profile</em>, click <em>Edit</em> next to Description, enter your text and
-            select <em>Save</em>. Google says changes usually take about 10 minutes to show and in some cases up to 30
-            days.
+            In <em>Edit profile</em>, select <em>Edit</em> next to Description, write your own text and save, as
+            Google&rsquo;s <Official k="gbpDescription">description help page</Official> explains. Keep it factual:
+            what you offer, where you work, a line of history. Google&rsquo;s summaries page says descriptions should
+            focus on the business rather than promotions, prices or sales.
           </p>
           <p>
-            Keep it factual: what you offer, what sets you apart, a line of history, and where you work. Google&rsquo;s
-            summaries page says descriptions should focus on the business rather than promotions, prices or sales.
+            Some owners also see <em>Suggest description</em>, which drafts text from your profile and other sources
+            such as your website. Google says to review it for accuracy, so read every line before saving. The{' '}
+            <a href="/report/google-business-profile-ai-description">Business Profile report guide</a> has the exact
+            buttons, including how to report a suggestion that is wrong.
           </p>
         </Step>
-        <Step n={3} title="Review any AI suggested description before you use it">
-          <p>
-            In the same Description editor, some owners see <em>Suggest description</em>, which drafts text from your
-            profile and other sources such as your website. It is available only in select regions and languages.
-            Google says to review it for accuracy. Select <em>Try again</em> for a different draft or <em>Use</em> to
-            accept one, then correct anything wrong before you save.
-          </p>
-          <p>
-            If a suggestion is inaccurate, select the thumbs down icon under the <em>Suggested description</em> box,
-            then <em>Report an issue</em>, choose <em>Edit business information</em> from the dropdown, explain the
-            problem in <em>Describe your issue</em>, add a screenshot if useful, and select <em>Send</em>.
-          </p>
-        </Step>
-        <Step n={4} title="Correct your services list">
+        <Step n={3} title="Correct your services list">
           <p>
             In <em>Edit profile</em>, Google&rsquo;s <Official k="gbpEdit">profile editing page</Official> describes a
             menu and services editor, marked limited availability, for keeping services and prices accurate. Remove
@@ -154,16 +128,15 @@ export default function Page() {
             category that best matches your main business, and warns against using categories as keywords.
           </p>
         </Step>
-        <Step n={5} title="Report a Maps summary that lists services you do not offer">
+        <Step n={4} title="Report a Maps summary that lists services you do not offer">
           <p>
-            Editorial summaries cannot be edited. Google does say it removes editorial summaries that describe services
-            the business does not offer. In the Google Maps app, tap <em>More</em> on the right of the summary, then{' '}
-            <em>Report summary</em>, select a reason such as <em>Inaccurate</em>, and tap <em>Submit</em>. Google also
-            says it does not remove summaries for being unclear or negative, so keep reports to services that are
-            actually wrong.
+            Editorial summaries cannot be edited, but Google says it removes ones that describe services the business
+            does not offer. Report it from the summary in the Google Maps app with <em>More</em>, then{' '}
+            <em>Report summary</em>. Google does not remove summaries for being unclear or negative, so keep reports to
+            services that are actually wrong.
           </p>
         </Step>
-        <Step n={6} title="Publish what you do and do not offer on your website">
+        <Step n={5} title="Publish what you do and do not offer on your website">
           <p>
             Add a plain services list to your website: each service in a short line, the area you serve, and a sentence
             for the common mix ups, such as &ldquo;We do not offer [service].&rdquo; The{' '}
@@ -172,7 +145,7 @@ export default function Page() {
             <Official k="urlInspection">URL Inspection tool</Official>.
           </p>
         </Step>
-        <Step n={7} title="Report AI answers that still repeat the wrong services">
+        <Step n={6} title="Report AI answers that still repeat the wrong services">
           <p>
             If an AI Overview or another engine still lists the wrong services after your profile and site are fixed,
             send feedback from that answer. On an AI Overview, select the thumbs down icon, then{' '}
@@ -187,7 +160,7 @@ export default function Page() {
             note="Replace everything in brackets. One wrong service per report is easier to act on."
           />
         </Step>
-        <Step n={8} title="Check again every week">
+        <Step n={7} title="Check again every week">
           <p>
             Look at your profile on Search and Maps weekly and log what you see. If a wrong service returns, check
             whether your category, website or a directory still mentions it before reporting again.
@@ -216,15 +189,6 @@ export default function Page() {
           <strong>Asking Google to write a new summary.</strong> Google does not document any way to request one.
         </li>
       </ul>
-
-      <h2 id="timeline">How long it takes</h2>
-      <p>
-        Your own description and services are the fastest part: Google says profile changes usually take about 10
-        minutes and in some cases up to 30 days, and its page on{' '}
-        <Official k="gbpEditsStatus">profile edit statuses</Official> explains accepted, pending and not approved edits.
-        Reported Maps summaries and AI answers have no published timeline, and no report guarantees a change. Keep
-        your log and confirm each change with a fresh look.
-      </p>
     </GuideArticle>
   );
 }

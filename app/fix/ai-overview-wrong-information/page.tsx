@@ -29,7 +29,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'How long does it take for a wrong AI Overview to change?',
-    a: 'There is no published timeline. Business Profile edits usually appear within minutes but can take up to 30 days, and Refresh Outdated Content requests can take a few days to process. How quickly the AI Overview itself reflects those changes is not documented.',
+    a: 'There is no published timeline. The documented parts are the inputs: Google says Business Profile edits usually take about 10 minutes but can take up to 30 days, and Refresh Outdated Content requests can take a few days to process. How quickly the AI Overview itself reflects those changes is not documented, so plan for weeks and confirm any change with a fresh search.',
   },
   {
     q: 'Will adding schema markup fix a wrong AI Overview?',
@@ -62,7 +62,7 @@ export default function Page() {
         '/fix/how-to-remove-ai-overview',
       ]}
       sources={['aioHelp', 'googleLegal', 'refreshOutdated', 'urlInspection', 'gbpEdit', 'gbpEditsStatus', 'aiFeaturesDocs']}
-      threads={['phoneMisattributed', 'noContactPoint', 'negativeUnsupported']}
+      threads={['phoneMisattributed', 'noContactPoint']}
     >
       <Callout label="The short answer">
         <ol>
@@ -152,7 +152,11 @@ export default function Page() {
             feedback. Google notes that your feedback includes the search and its results, so report from the exact
             search that shows the error.
           </p>
-          <p>Keep it to one error. Neutral wording, a correct fact and a link do more than a long complaint.</p>
+          <p>
+            Keep it to one error. Neutral wording, a correct fact and a link do more than a long complaint. The{' '}
+            <a href="/report/google-ai-overview">Google AI Overview report guide</a> covers each button and when the
+            legal form fits instead.
+          </p>
           <CopyBlock
             label="Report text to adapt"
             text={REPORT_TEXT}
@@ -176,12 +180,10 @@ export default function Page() {
         <a href="/fix/ai-defamation">false and damaging AI claims</a> covers evidence and the reporting routes. This is
         not legal advice.
       </p>
-
-      <CaseFile thread="negativeUnsupported" observed="Customers are dissatisfied with this company.">
-        A company with a strong rating found an AI Overview describing widespread complaints, while the sources
-        cited under the summary did not contain that criticism. Weeks of feedback and a legal removal request had
-        not changed it when they posted. It is a reminder that a report is an input to Google, not an override.
-      </CaseFile>
+      <p>
+        Neither route is an override. In one <a href="/examples#reviews">public case</a>, weeks of feedback and a legal
+        removal request had not changed an overview whose cited sources did not support its claim.
+      </p>
 
       <h2 id="does-not-work">What does not work when an AI Overview is wrong</h2>
       <ul>
@@ -205,13 +207,6 @@ export default function Page() {
         </li>
       </ul>
 
-      <h2 id="timeline">How long a wrong AI Overview takes to change</h2>
-      <p>
-        No published timeline exists for AI Overviews. The parts that are documented are the inputs: Google says
-        Business Profile edits usually take about 10 minutes but can take up to 30 days, and Refresh Outdated Content
-        requests can take a few days to process. Plan for weeks, keep your log, and treat any change as something to
-        confirm with a fresh search rather than a single sighting.
-      </p>
     </GuideArticle>
   );
 }

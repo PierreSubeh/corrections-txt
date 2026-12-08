@@ -40,7 +40,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'How long until AI stops confusing the two businesses?',
-    a: 'There is no published timeline for any AI engine. Google says Business Profile edits usually show within about 10 minutes but can take up to 30 days. How quickly AI answers reflect corrected sources is not documented, and no engine guarantees a change.',
+    a: 'There is no published timeline for any AI engine. Google says Business Profile edits usually show within about 10 minutes but can take up to 30 days, and Maps edits are reviewed before they show. How quickly AI answers reflect corrected sources is not documented. None of these steps guarantees that an engine will separate the two businesses, but each removes a reason for the confusion.',
   },
 ];
 
@@ -80,13 +80,6 @@ export default function Page() {
       ]}
       threads={['mixedCompany', 'geminiMerge', 'geminiSimilarName']}
     >
-      <CaseFile thread="mixedCompany" observed="Offers these services, in these areas, at these prices.">
-        A pest control business found AI generated information in Google Search describing services it does not
-        offer, areas it does not serve and prices it does not charge. All of it belonged to a different company with a
-        similar name. The advice in the thread was to send feedback saying the information belongs to another company,
-        make sure the owner&rsquo;s own profile is verified, and check directories and other sites for crossed details.
-      </CaseFile>
-
       <Callout label="The short answer">
         <ol>
           <li>Identify the other business: name, town, trade, phone.</li>
@@ -97,6 +90,13 @@ export default function Page() {
           <li>Report the answer in each engine, naming both. Check weekly.</li>
         </ol>
       </Callout>
+
+      <CaseFile thread="mixedCompany" observed="Offers these services, in these areas, at these prices.">
+        A pest control business found AI generated information in Google Search describing services it does not
+        offer, areas it does not serve and prices it does not charge. All of it belonged to a different company with a
+        similar name. The advice in the thread was to send feedback saying the information belongs to another company,
+        make sure the owner&rsquo;s own profile is verified, and check directories and other sites for crossed details.
+      </CaseFile>
 
       <h2 id="why">Why AI blends two businesses into one</h2>
       <p>
@@ -132,8 +132,9 @@ export default function Page() {
           </p>
           <p>
             Edits usually show within about 10 minutes and sometimes take up to 30 days, according to Google&rsquo;s
-            page on <Official k="gbpEditsStatus">profile edits</Official>. In the Gemini case below, a Product Expert
-            also suggested checking Business Profile Manager for duplicate or merged notices.
+            page on <Official k="gbpEditsStatus">profile edits</Official>. In a{' '}
+            <a href="/report/gemini">Gemini case</a> with the same problem, a Product Expert also suggested checking
+            Business Profile Manager for duplicate or merged notices.
           </p>
         </Step>
         <Step n={3} title="Check the other business’s listing on Google Maps">
@@ -203,13 +204,6 @@ export default function Page() {
         </Step>
       </HowTo>
 
-      <CaseFile thread="geminiMerge" observed="These two businesses are the same company.">
-        An owner found Gemini combining facts about their business with a similarly named one. Thumbs down feedback,
-        and telling Gemini in the chat that the businesses were not affiliated, did not change it. A Platinum Product
-        Expert suggested checking Business Profile Manager for duplicate or merged notifications, then searching both
-        businesses on Google Maps and suggesting edits on whichever listing was wrong.
-      </CaseFile>
-
       <h2 id="does-not-work">What does not work</h2>
       <ul>
         <li>
@@ -229,14 +223,6 @@ export default function Page() {
           answers.
         </li>
       </ul>
-
-      <h2 id="timeline">How long it takes</h2>
-      <p>
-        No published timeline exists for any AI answer to change. Business Profile edits usually take about 10
-        minutes and sometimes up to 30 days, and Maps edits are reviewed before they show. Plan for weeks and confirm
-        any improvement with a fresh search. None of these steps guarantees that an engine will separate the two
-        businesses, but each removes a reason for the confusion.
-      </p>
     </GuideArticle>
   );
 }

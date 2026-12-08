@@ -75,13 +75,6 @@ export default function Page() {
       ]}
       threads={['closed']}
     >
-      <CaseFile thread="closed" observed="This business is permanently closed.">
-        An owner searching on a phone saw an AI Overview stating their business had closed for good, and found no
-        option to edit it. Product Experts replied that the overview itself cannot be changed. Their advice was to make
-        sure the website, social profiles and directories all say the business is open, and to look for another
-        business with the same name that is listed as permanently closed.
-      </CaseFile>
-
       <Callout label="The short answer">
         <ol>
           <li>Check your own Business Profile is not marked closed and your hours are current.</li>
@@ -91,6 +84,13 @@ export default function Page() {
           <li>Report the AI answer with a link to proof you are open, then check weekly.</li>
         </ol>
       </Callout>
+
+      <CaseFile thread="closed" observed="This business is permanently closed.">
+        An owner searching on a phone saw an AI Overview stating their business had closed for good, and found no
+        option to edit it. Product Experts replied that the overview itself cannot be changed. Their advice was to make
+        sure the website, social profiles and directories all say the business is open, and to look for another
+        business with the same name that is listed as permanently closed.
+      </CaseFile>
 
       <h2 id="why">Where a wrong closed label comes from</h2>
       <p>AI answers repeat what listings and pages say. A closed label usually comes from one of these:</p>
@@ -132,7 +132,9 @@ export default function Page() {
             Google also says that if it receives reports that your information is not accurate, it might update your
             profile, and you get a notification and an alert in <em>Edit profile</em>. Look for one. Your own edits
             usually show within about 10 minutes and can take up to 30 days, according to Google&rsquo;s page on{' '}
-            <Official k="gbpEditsStatus">what happens to profile edits</Official>.
+            <Official k="gbpEditsStatus">what happens to profile edits</Official>. If your hours, address or phone are
+            also wrong, fix them in the same pass with the{' '}
+            <a href="/fix/wrong-business-hours-address-phone">listings guide</a>.
           </p>
         </Step>
         <Step n={3} title="Look for a duplicate or old listing marked closed">
@@ -227,15 +229,6 @@ export default function Page() {
           <strong>Paying for removal.</strong> No one outside these companies can edit their AI answers.
         </li>
       </ul>
-
-      <h2 id="timeline">How long it takes</h2>
-      <p>
-        No company publishes a timeline for AI answers to reflect a reopened business. Google documents only the
-        inputs: Business Profile edits usually take about 10 minutes and sometimes up to 30 days, and Maps suggestions
-        are reviewed before they appear. If your hours, address or phone are also wrong, fix those in the same pass with
-        our guide to <a href="/fix/wrong-business-hours-address-phone">wrong hours, address or phone</a>. Keep logging,
-        and treat a change as confirmed only after a fresh search shows it.
-      </p>
     </GuideArticle>
   );
 }
