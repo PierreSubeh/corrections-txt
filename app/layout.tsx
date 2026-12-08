@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: '%s · corrections.txt',
   },
   description:
-    'Free, independent guides and tools for business owners when Google AI Overviews, Gemini, ChatGPT, Copilot or Maps get their business wrong, plus CORRECTIONS/1.0, the open standard for publishing a correction.',
+    'Free, independent guides and tools for business owners when Google AI Overviews, Gemini, ChatGPT, Copilot or Maps get their business wrong, plus CORRECTIONS/1.0, an open standard for publishing a correction.',
   openGraph: {
     title: 'corrections.txt · When AI Gets Your Business Wrong',
     description:
@@ -105,6 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <a href="/report">Report guides</a>
                 <a href="/tools">Free tools</a>
                 <a href="/examples">Real examples</a>
+                <a href="/guides/ai-reputation-management">AI reputation management</a>
               </div>
               <div>
                 <h4>Standard</h4>
@@ -118,6 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <a href="/registry">Public registry</a>
                 <a href="/api/registry.json">Registry JSON feed</a>
                 <a href="/feed.xml">Registry RSS</a>
+                <a href="/corrections">Our own corrections page</a>
                 <a href="/.well-known/corrections.json">Our own corrections.json</a>
               </div>
             </div>

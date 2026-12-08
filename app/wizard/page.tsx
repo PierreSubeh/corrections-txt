@@ -17,7 +17,7 @@ export default function WizardPage() {
             An AI said something false about you. Correct the record.
           </h1>
           <p className="lede">
-            Fill in what was said and what is true. The wizard produces everything the standard requires: a valid
+            Fill in what was said and what is true. The wizard produces everything CORRECTIONS/1.0 requires: a valid
             corrections.json, a ready to publish corrections page with structured data, and an entry on the public
             registry.
           </p>

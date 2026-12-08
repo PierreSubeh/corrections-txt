@@ -22,7 +22,7 @@ export default function Corrections() {
         </p>
 
         <p>
-          This is the corrections desk of the project that publishes the standard. Every organization that adopts
+          This is the corrections desk of the project that publishes CORRECTIONS/1.0. Every organization that adopts
           CORRECTIONS/1.0 maintains a page like this one, at this path, on its own domain. When an AI system
           states something false or outdated about this project, the correction is filed here with evidence, and
           the record enters the public registry.
@@ -32,7 +32,7 @@ export default function Corrections() {
         <p>
           No corrections have been filed to date. That is not a claim that nothing has ever been said wrongly
           about this project. It means no such claim has yet been observed, evidenced, and filed. An empty
-          corrections desk is still a corrections desk, and publishing it empty is part of the standard.
+          corrections desk is still a corrections desk, and publishing it empty is part of the protocol.
         </p>
 
         <h2>Report an error about this project</h2>

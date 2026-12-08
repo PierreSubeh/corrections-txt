@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Why corrections.txt exists, who invented it, and how the standard is governed.',
+    'Why corrections.txt exists, who invented it, and how it is governed.',
 };
 
 export default function About() {
@@ -16,7 +16,7 @@ export default function About() {
 
         <h2>Why this exists</h2>
         <p>
-          For two centuries, when a newspaper got a fact wrong, it printed a correction. The mechanism was
+          For generations, when a newspaper got a fact wrong, it printed a correction. The mechanism was
           imperfect, but it existed: a formal, public, citable act of setting the record straight.
         </p>
         <p>
@@ -41,7 +41,7 @@ export default function About() {
           works without permission.
         </p>
         <p>
-          The scope constraint, only objectively verifiable facts, exists so the standard cannot be turned into a
+          The scope constraint, only objectively verifiable facts, exists so corrections.txt cannot be turned into a
           reputation laundering tool. A corrections desk that could dispute allegations or reviews would be
           worthless to engines and dangerous to trust. This one cannot.
         </p>

@@ -1,6 +1,6 @@
 import { SITE_URL } from '@/lib/site';
 import { REPORT_PAGES, LAST_CHECKED, pageMeta } from '@/lib/guides';
-import { guideMetadata, ld, breadcrumbJsonLd, Crumbs, IndexCards, Official } from '@/app/_components/guide';
+import { guideMetadata, ld, breadcrumbJsonLd, Crumbs, IndexCards, Official, StandardNote } from '@/app/_components/guide';
 
 const PATH = '/report';
 export const metadata = guideMetadata(PATH);
@@ -136,8 +136,13 @@ export default function ReportIndex() {
           Usually nothing you can see. Most feedback channels do not reply, and none publish how long a change takes.
           Google Business Profile edits and knowledge panel feedback from verified representatives are the exceptions
           that come with a status or an email. Search the same question weekly, note what you see, and treat a
-          corrected answer as confirmed only when it holds across a few checks.
+          corrected answer as confirmed only when it holds across a few checks. The{' '}
+          <a href="/guides/ai-reputation-management">AI reputation management guide</a> turns that into a monthly
+          routine.
         </p>
+
+        <h2 id="record">Make the correction public</h2>
+        <StandardNote />
       </div>
     </main>
   );

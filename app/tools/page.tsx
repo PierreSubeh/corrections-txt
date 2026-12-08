@@ -52,8 +52,13 @@ export default function ToolsIndex() {
 
       <section className="band tint" style={{ borderBottom: 'none' }}>
         <div className="wrap">
-          <span className="section-label">For developers and publishers</span>
-          <h2 className="section-title">The open corrections standard.</h2>
+          <span className="section-label">Make it part of the record</span>
+          <h2 className="section-title">corrections.txt, an open standard for publishing a correction.</h2>
+          <p className="lede">
+            Publish the correct fact on your own site, in a format people and machines can read. No AI engine has
+            committed to reading it; it is an open proposal. The <a href="/spec">specification</a> and the public{' '}
+            <a href="/registry">registry</a> are free to use.
+          </p>
           <div className="colrule-2">
             <div className="col">
               <h3>

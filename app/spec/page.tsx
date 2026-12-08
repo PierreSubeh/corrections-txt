@@ -202,7 +202,7 @@ export default function Spec() {
           made by identifiable third parties are not valid records, and conforming validators MUST reject them.
         </div>
         <p>
-          This constraint is the standard's defense of its own credibility. A corrections desk that can assert
+          This constraint is the protocol's defense of its own credibility. A corrections desk that can assert
           "our hours are wrong" but cannot assert "the lawsuit reported about us is fake news" stays useful to
           engines and safe for journalists to mine. The protocol corrects facts. It does not launder reputations.
         </p>
@@ -257,7 +257,7 @@ export default function Spec() {
           the number of days between the record's effective_date and the first date the engine's answer to the
           originating query no longer asserts the observed claim. Publishers and researchers measure it by
           querying engines again on a fixed schedule with the query that produced the error. Registry data plus time
-          to correction measurements make engine responsiveness publicly comparable for the first time.
+          to correction measurements make engine responsiveness publicly comparable.
         </p>
 
         <h2 id="conformance">9. Conformance</h2>

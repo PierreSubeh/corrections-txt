@@ -142,7 +142,9 @@ export default function BusinessFactsPage() {
               with&rdquo; line helps when another business has a similar name. It does not change what any AI engine
               says on its own: Google says there is{' '}
               <Official k="aiFeaturesDocs">no special structured data required</Official> for AI Overviews. Pair it with
-              the steps on the <a href="/fix">fix desk</a>. Last checked {LAST_CHECKED}.
+              the steps on the <a href="/fix">fix desk</a>. To publish a specific correction as well, the{' '}
+              <a href="/wizard">corrections.txt wizard</a> writes a corrections page and file under an open standard.
+              Last checked {LAST_CHECKED}.
             </p>
             <FaqSection faqs={FAQS} />
             <Related

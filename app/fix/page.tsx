@@ -1,5 +1,5 @@
 import { SITE_URL } from '@/lib/site';
-import { FIX_PAGES, REPORT_PAGES, TOOL_PAGES, LAST_CHECKED, pageMeta } from '@/lib/guides';
+import { FIX_PAGES, REPORT_PAGES, TOOL_PAGES, OTHER_PAGES, LAST_CHECKED, pageMeta } from '@/lib/guides';
 import { guideMetadata, ld, breadcrumbJsonLd, Crumbs, IndexCards } from '@/app/_components/guide';
 
 const PATH = '/fix';
@@ -161,7 +161,7 @@ export default async function FixHub({ searchParams }: { searchParams: Promise<R
         name: m.title,
         description: m.description,
         url: `${SITE_URL}${PATH}`,
-        hasPart: [...FIX_PAGES, ...REPORT_PAGES, ...TOOL_PAGES].map((p) => ({
+        hasPart: [...FIX_PAGES, ...REPORT_PAGES, ...TOOL_PAGES, ...OTHER_PAGES].map((p) => ({
           '@type': p.section === 'tools' ? 'WebApplication' : 'TechArticle',
           name: p.title,
           url: `${SITE_URL}${p.path}`,
@@ -262,6 +262,13 @@ export default async function FixHub({ searchParams }: { searchParams: Promise<R
                         <strong>Check again weekly.</strong> Ask the same question, note what changed, and report again
                         only if a fixed source is still being ignored. No engine publishes a timeline.
                       </li>
+                      {wrongParam !== 'damaging' ? (
+                        <li>
+                          <strong>Make it part of the record.</strong> If you run a website, publish the correction on
+                          it with <a href="#record">corrections.txt</a>, an open standard. <a href="/wizard">The
+                          wizard</a> writes the page and the file.
+                        </li>
+                      ) : null}
                     </>
                   )}
                 </ol>
@@ -333,11 +340,39 @@ export default async function FixHub({ searchParams }: { searchParams: Promise<R
         </div>
       </section>
 
-      <section className="band" style={{ borderBottom: 'none' }}>
+      <section className="band">
         <div className="wrap">
-          <span className="section-label">Free tools</span>
+          <span className="section-label">Free tools and guides</span>
           <h2 className="section-title">Do the paperwork in minutes.</h2>
-          <IndexCards paths={[...TOOL_PAGES.map((p) => p.path), '/examples']} />
+          <IndexCards paths={[...TOOL_PAGES.map((p) => p.path), ...OTHER_PAGES.map((p) => p.path)]} />
+        </div>
+      </section>
+
+      <section className="band tint" id="record" style={{ borderBottom: 'none' }}>
+        <div className="wrap">
+          <span className="section-label">Make it part of the record</span>
+          <h2 className="section-title">A report fades. A published correction stays.</h2>
+          <p className="lede">
+            Every step above happens inside someone else&rsquo;s system. corrections.txt is an open standard for the
+            part you control: a corrections page on your own site that leads with the correct fact, plus a machine
+            readable file at /.well-known/corrections.json with the wrong claim, the correction and your evidence. It
+            covers verifiable facts only, not reviews or opinions. No AI engine has committed to reading it; it is an
+            open proposal that gives people, crawlers and agents one dated place to find your side.
+          </p>
+          <div className="btn-row">
+            <a className="btn primary" href="/wizard">
+              Write a correction
+            </a>
+            <a className="btn" href="/spec">
+              Read the specification
+            </a>
+            <a className="btn" href="/validator">
+              Validate a file
+            </a>
+            <a className="btn" href="/registry">
+              Browse the registry
+            </a>
+          </div>
           <p style={{ fontFamily: 'var(--serif)', color: 'var(--ink-faint)', fontSize: 15, marginTop: 28, maxWidth: 760 }}>
             corrections.txt is independent and is not affiliated with Google, OpenAI, Microsoft, Apple or Perplexity.
             Every step on these pages was checked against the company&rsquo;s own help pages in {LAST_CHECKED}.

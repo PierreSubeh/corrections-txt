@@ -89,7 +89,7 @@ const STANDARD_FAQS = [
   },
   {
     q: 'Do AI engines actually read it?',
-    a: 'No engine has committed to reading corrections.txt, and the standard does not pretend otherwise. It is built to work without cooperation: the corrections page is an ordinary crawlable page that states the correct fact for anyone searching the error. Records can also carry ClaimReview structured data, but Google is phasing ClaimReview out of Search results, so treat it as a bonus rather than a delivery route. When a verified record is added, the registry pings IndexNow for its own registry pages and feeds; publishers who want their own corrections page recrawled can request that for their own domain, for example in Search Console.',
+    a: 'No. No engine has committed to reading corrections.txt, and the specification does not pretend otherwise. It is built to work without cooperation: the corrections page is an ordinary crawlable page that states the correct fact for anyone searching the error. Records can also carry ClaimReview structured data, but Google is phasing ClaimReview out of Search results, so treat it as a bonus rather than a delivery route. When a verified record is added, the registry pings IndexNow for its own registry pages and feeds; publishers who want their own corrections page recrawled can request that for their own domain, for example in Search Console.',
   },
   {
     q: 'Can I correct a bad review or an allegation?',
@@ -97,7 +97,7 @@ const STANDARD_FAQS = [
   },
   {
     q: 'How do I start?',
-    a: 'Use the wizard. Fill in what the AI said and what is true, and it produces everything the standard requires: a valid corrections.json, a ready to publish corrections page with structured data, and a registry submission. It is free, and it runs in your browser until you choose to submit.',
+    a: 'Use the wizard. Fill in what the AI said and what is true, and it produces everything CORRECTIONS/1.0 requires: a valid corrections.json, a ready to publish corrections page with structured data, and a registry submission. It is free, and it runs in your browser until you choose to submit.',
   },
 ];
 
@@ -183,6 +183,10 @@ export default async function Home() {
               </p>
             </div>
           </div>
+          <p className="lede" style={{ marginTop: 40 }}>
+            Then make it part of the record. A report leaves no public trace; a correction on your own site does.{' '}
+            <a href="#standard">corrections.txt</a> is an open standard for publishing one.
+          </p>
         </div>
       </section>
 
@@ -197,6 +201,9 @@ export default async function Home() {
             </a>
             <a className="btn" href="/examples">
               Read real examples
+            </a>
+            <a className="btn" href="/guides/ai-reputation-management">
+              AI reputation management guide
             </a>
           </div>
         </div>
@@ -228,12 +235,13 @@ export default async function Home() {
 
       <section className="band tint" id="standard">
         <div className="wrap">
-          <span className="section-label">For developers and publishers</span>
-          <h2 className="section-title">corrections.txt, the open standard for publishing a correction.</h2>
+          <span className="section-label">Make it part of the record</span>
+          <h2 className="section-title">corrections.txt, an open standard for publishing a correction.</h2>
           <p className="lede">
-            Newspapers have run corrections for two centuries. CORRECTIONS/1.0 gives any organization the same formal
-            instrument on its own website: the false claim, the correction and the evidence, in a standard place and a
-            standard format that people, agents and crawlers can read.
+            Newspapers have long printed corrections. CORRECTIONS/1.0 gives any organization the same formal instrument
+            on its own website: the false claim, the correction and the evidence, in a predictable place and format
+            that people, agents and crawlers can read. No AI engine has committed to reading it. It is an open proposal
+            that makes a correction public, dated and machine readable, whoever reads it.
           </p>
           <div className="two-col" style={{ marginTop: 44 }}>
             <div className="steps">
@@ -266,8 +274,8 @@ export default async function Home() {
             <div>
               <pre className="code">{SAMPLE}</pre>
               <p className="endmark" style={{ fontFamily: 'var(--serif)', fontSize: 15, color: 'var(--ink-faint)', marginTop: 14 }}>
-                A complete corrections.json with one record. The validator enforces every rule in the spec, including
-                the 280 character limit that keeps corrections quotable verbatim.
+                A complete corrections.json with one record, for a fictional clinic. The validator enforces every rule
+                in the spec, including the 280 character limit that keeps corrections quotable verbatim.
               </p>
             </div>
           </div>
@@ -278,13 +286,19 @@ export default async function Home() {
             <a className="btn" href="/spec">
               Read the specification
             </a>
+            <a className="btn" href="/validator">
+              Validate a file
+            </a>
+            <a className="btn" href="/registry">
+              Browse the registry
+            </a>
           </div>
         </div>
       </section>
 
       <section className="band">
         <div className="wrap">
-          <span className="section-label">How the standard is built</span>
+          <span className="section-label">How corrections.txt is built</span>
           <h2 className="section-title">Designed to work without anyone agreeing to read it.</h2>
           <div className="colrule-3">
             <div className="col">
@@ -325,8 +339,8 @@ export default async function Home() {
               <h3>Only verifiable categories</h3>
               <p>
                 Existence, hours, pricing, policies, recalls, leadership, locations, products, contact details. A
-                conforming validator rejects records that dispute opinions, reviews, or third party allegations. The
-                standard corrects facts. It does not launder reputations.
+                conforming validator rejects records that dispute opinions, reviews, or third party allegations.
+                corrections.txt corrects facts. It does not launder reputations.
               </p>
             </div>
             <div className="col">
@@ -344,7 +358,7 @@ export default async function Home() {
       <section className="band">
         <div className="wrap">
           <span className="section-label">For the record</span>
-          <h2 className="section-title">Questions about the standard</h2>
+          <h2 className="section-title">Questions about corrections.txt</h2>
           <FaqList faqs={STANDARD_FAQS} />
         </div>
       </section>
