@@ -253,5 +253,6 @@ export function wizardLink(input: ReportInput): string {
   if (first) q.set('engine', ENGINES[first].specName);
   if (/^\d{4}-\d{2}-\d{2}$/.test(clean(input.seenOn))) q.set('observed', clean(input.seenOn));
   if (clean(input.category)) q.set('category', clean(input.category));
-  return `/wizard?${q.toString()}`;
+  // A fragment, not a query string: browsers never send it to the server.
+  return `/wizard#${q.toString()}`;
 }

@@ -30,10 +30,11 @@ export default function WizardClient() {
   const [submitState, setSubmitState] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
-  // Prefill from the AI error report generator (/tools/report-pack). Only
-  // known values are accepted; everything stays in the browser.
+  // Prefill from the AI error report generator (/tools/report-pack). The
+  // values arrive in the URL fragment, which browsers do not send to the
+  // server. Only known values are accepted; everything stays in the browser.
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search);
+    const p = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     if (![...p.keys()].length) return;
     const text = (k: string, max: number) => (p.get(k) || '').slice(0, max);
     if (p.get('org')) setOrgName(text('org', 200));

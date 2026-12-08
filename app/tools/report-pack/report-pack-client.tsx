@@ -213,8 +213,9 @@ export default function ReportPackClient() {
               </a>
             </div>
             <p className="copyblock-note" style={{ marginTop: 12 }}>
-              The link carries your entries in its address so the wizard can read them. The wizard also runs in your
-              browser; nothing is published unless you choose to submit it to the registry.
+              The link carries your entries after the # in its address, a part browsers do not send to any server,
+              so the wizard reads them in your browser. Nothing is published unless you choose to submit it to the
+              registry.
             </p>
           </div>
         ) : null}
