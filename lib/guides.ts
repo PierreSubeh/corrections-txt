@@ -147,10 +147,10 @@ export const FIX_PAGES: PageMeta[] = [
   {
     path: '/fix/ai-defamation',
     section: 'fix',
-    title: 'AI Said Something False and Damaging About Your Company: What You Can Do',
+    title: 'False AI Claims About Your Company: Possible Defamation and What You Can Do',
     h1: 'AI said something false and damaging about your company.',
     description:
-      'What a business can do when an AI answer makes a false, damaging claim: preserve evidence, use each company’s legal reporting route, fix the source, and speak to a lawyer. Not legal advice.',
+      'When an AI answer makes a false, damaging claim about a company: preserve evidence, use each company’s legal reporting route, fix the source and speak to a lawyer about possible defamation. Informational, not legal advice.',
     short: 'False and damaging claims',
     blurb: 'Preserve evidence, use the legal report routes, talk to a lawyer.',
   },

@@ -182,7 +182,7 @@ export default function Page() {
       <p>
         When an answer shows no sources, there is no page to trace. Your feedback and consistent public facts are the
         inputs you control. For false and damaging claims, see <a href="/fix/ai-defamation">this guide</a> and speak
-        to a lawyer.
+        to a lawyer. This is not legal advice.
       </p>
     </GuideArticle>
   );

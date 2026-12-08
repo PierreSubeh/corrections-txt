@@ -73,7 +73,7 @@ const PROBLEMS: Record<string, Problem> = {
     sub: 'A claim that could hurt the business',
     guide: '/fix/ai-defamation',
     source:
-      'Preserve evidence first, then correct any source you can. Use each company’s legal reporting route only after speaking to a lawyer. This is not legal advice.',
+      'Preserve evidence first and correct any source you can. If you believe the claim is defamatory, speak to a lawyer about each company’s legal reporting route. This is informational, not legal advice.',
   },
   hide: {
     label: 'I just want AI Overviews gone',

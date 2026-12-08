@@ -118,7 +118,7 @@ export default function ReportIndex() {
           </li>
           <li>
             <strong>Stay neutral.</strong> Anger and threats make a report harder to act on. If you believe the answer
-            is unlawful, use the legal route instead, after speaking to a lawyer.
+            is unlawful, use the legal route instead, after speaking to a lawyer. This is not legal advice.
           </li>
           <li>
             <strong>Report from the answer itself.</strong> Several engines attach your question and the answer to the
