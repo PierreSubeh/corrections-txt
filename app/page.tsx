@@ -78,7 +78,7 @@ const OWNER_FAQS = [
   },
   {
     q: 'Is corrections.txt connected to Google, OpenAI or Microsoft?',
-    a: 'No. It is an independent, free project. The guides link to each company’s own help pages, which were checked in September 2026, and those pages are the authority if anything has changed.',
+    a: 'No. It is an independent, free project. The guides link to each company’s own help pages, which were checked in December 2026, and those pages are the authority if anything has changed.',
   },
 ];
 

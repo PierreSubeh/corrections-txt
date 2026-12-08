@@ -14,6 +14,7 @@ const specJsonLd = {
   headline: 'CORRECTIONS/1.0 Specification',
   author: { '@type': 'Person', name: 'Pierre Subeh', url: 'https://www.pierresubeh.com' },
   datePublished: '2026-07-30',
+  dateModified: '2026-12-08',
   license: 'https://creativecommons.org/licenses/by/4.0/',
   url: `${SITE_URL}/spec`,
 };

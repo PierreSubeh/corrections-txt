@@ -2,9 +2,9 @@
 // Every page title, description and path lives here so the hub, the sitemap,
 // llms.txt and cross links stay in step.
 
-export const LAST_CHECKED = 'September 2026';
-export const LAST_CHECKED_ISO = '2026-09-14';
-export const PUBLISHED_ISO = '2026-09-14';
+export const LAST_CHECKED = 'December 2026';
+export const LAST_CHECKED_ISO = '2026-12-08';
+export const PUBLISHED_ISO = '2026-12-08';
 
 export type Section = 'fix' | 'report' | 'tools' | 'examples' | 'guides';
 

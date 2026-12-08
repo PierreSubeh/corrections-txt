@@ -21,7 +21,7 @@ const SNIPPET_CODE = `<!-- Limit the text Google may show from this page, includ
 const FAQS: Faq[] = [
   {
     q: 'Is there a setting to turn off Google AI Overviews permanently?',
-    a: 'Not as of September 2026. Google’s help page says AI Overviews are a core Search feature and features cannot be turned off. The supported way to see results without them is the Web filter, which you select after each search.',
+    a: 'Not as of December 2026. Google’s help page says AI Overviews are a core Search feature and features cannot be turned off. The supported way to see results without them is the Web filter, which you select after each search.',
   },
   {
     q: 'Does turning off AI in Search in Google Labs remove AI Overviews?',
